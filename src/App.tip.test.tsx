@@ -12,7 +12,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-test('a wall crash shows the wall tip once and announces it', () => {
+test('a zero-score wall crash shows the first-apple tip once and announces it', () => {
   // given
   const { container } = render(<App />)
 
@@ -21,7 +21,7 @@ test('a wall crash shows the wall tip once and announces it', () => {
   act(() => vi.advanceTimersByTime(200 * 30))
 
   // then
-  const tip = 'Turn before the edge, or switch Walls to wrap.'
+  const tip = 'Steer to the apple to score your first point.'
   expect(container.querySelectorAll(`.overlay-detail[data-text="${tip}"]`)).toHaveLength(1)
   expect(screen.getByRole('alert').textContent).toContain(tip)
 })

@@ -1177,12 +1177,22 @@ test('countdownCell: null when nothing is free', () => {
 
 test('crashTip gives a tip for a wall, self and rock crash', () => {
   // given
-  const base = { snake: [{ x: 0, y: 0 }], dir: 'up' as const, wrap: false, rocks: [] }
+  const base = { snake: [{ x: 0, y: 0 }], dir: 'up' as const, wrap: false, rocks: [], score: 5 }
 
   // when / then
   expect(crashTip(base)).toContain('Turn before the edge')
   expect(crashTip({ ...base, wrap: true, snake: [{ x: 5, y: 5 }, { x: 5, y: 4 }], dir: 'up' })).toContain('Leave room')
   expect(crashTip({ ...base, snake: [{ x: 5, y: 5 }], rocks: [{ x: 5, y: 4 }] })).toContain('Watch for new rocks')
+})
+
+test('crashTip names the first apple when the score is 0', () => {
+  // given
+  const base = { snake: [{ x: 0, y: 0 }], dir: 'up' as const, wrap: false, rocks: [], score: 0 }
+  const self = { ...base, snake: [{ x: 5, y: 5 }, { x: 5, y: 4 }], wrap: true }
+  const rock = { ...base, snake: [{ x: 5, y: 5 }], rocks: [{ x: 5, y: 4 }] }
+
+  // when / then
+  for (const s of [base, self, rock]) expect(crashTip(s)).toBe('Steer to the apple to score your first point.')
 })
 
 test.each([
