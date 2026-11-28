@@ -1332,6 +1332,11 @@ h1,
   display: none;
 }
 
+/* The dot sits between two spaces; the kbd margin would make the gap after it wider. */
+.hint-narrow-keys kbd {
+  margin-left: 0;
+}
+
 @media (max-width: 420px) {
   .hint-idea {
     display: block;
