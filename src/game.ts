@@ -212,12 +212,14 @@ export function crashReason(s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks
 }
 
 // One line of advice for the next run.
-export const crashTip = (s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks'>): string | undefined =>
-  ({
+export const crashTip = (s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks' | 'score'>): string | undefined => {
+  const tip = {
     'you hit the wall': 'Turn before the edge, or switch Walls to wrap.',
     'you bit yourself': 'Leave room: keep the tail path clear before you turn.',
     'you hit a rock': 'Watch for new rocks: look two cells ahead before you steer.',
-  })[crashReason(s)]
+  }[crashReason(s)]
+  return tip && s.score === 0 ? 'Steer to the apple to score your first point.' : tip
+}
 
 // The edge the head ran into, for the board to mark; undefined for a body or rock crash.
 export const hitWall = (s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks'>): Dir | undefined =>
