@@ -1345,6 +1345,11 @@ h1,
     margin-left: 0;
   }
 
+  /* Lines without the swatch skip its width (0.8em + 2px border + 0.4em margin), so the key badges share a column. */
+  .hint-idea:not(:has(.skin-swatch)) {
+    padding-left: calc(1.2em + 2px);
+  }
+
   /* The block is centred as a whole; the lines inside start at one edge. Not on touch, where it stays hidden. */
   @media (pointer: fine) {
     .help .hint-keys {
