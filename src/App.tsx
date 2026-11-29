@@ -646,8 +646,12 @@ export default function App() {
   }, []);
 
   const again = () => setGame((g) => restart(g, Math.random));
-  const toggleWalls = () =>
+  const toggleWalls = () => {
+    // A dropped run with points goes to Last game; at game over `ended` already carries it.
+    if ((game.status === "running" || paused) && game.score > 0)
+      setLast(game.score);
     setGame((g) => newGame(Math.random, !g.wrap, "ready"));
+  };
   // Space and Enter belong to a focused button: keep the window handler from pausing or restarting.
   // Enter clicks the button itself; Space is cancelled by the window handler, so run the action here.
   const ownKeys =
@@ -681,8 +685,8 @@ export default function App() {
     };
     window.addEventListener("keydown", onToggle);
     return () => window.removeEventListener("keydown", onToggle);
-    // Both toggles use functional updates, so the first render's closures stay correct.
-  }, []);
+    // toggleWalls reads the run, so the listener follows each render.
+  }, [toggleWalls]);
 
   const swipeFrom = useRef<{ x: number; y: number } | null>(null);
   const onSwipeStart = (e: TouchEvent<HTMLDivElement>) => {
