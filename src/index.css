@@ -1038,8 +1038,14 @@ h1,
   display: none;
 }
 
-/* A narrow non-touch window: the key hints would crowd the labels. */
+/* A narrow non-touch window: the key hints would crowd the labels. Resume and Restart keep theirs, as the panel names the key. */
 @media (max-width: 420px) {
+  button:not(.pause.primary) kbd {
+    display: none;
+  }
+}
+
+@media (max-width: 340px) {
   button kbd {
     display: none;
   }
