@@ -1099,7 +1099,7 @@ export default function App() {
                   />
                   {highScore > 0 && (
                     <span
-                      className="overlay-line overlay-hint hint-keys"
+                      className="overlay-line overlay-hint overlay-quiet hint-keys"
                       data-text="H resets the high score"
                     />
                   )}
@@ -1108,7 +1108,7 @@ export default function App() {
               {(paused || (leaving && fading === "paused")) && (
                 <>
                   <span
-                    className="overlay-line overlay-hint hint-keys"
+                    className="overlay-line overlay-hint overlay-quiet hint-keys"
                     data-text="Press Space or P to resume"
                   />
                   <span
@@ -1118,7 +1118,7 @@ export default function App() {
                   {legend}
                   {highScore > 0 && (
                     <span
-                      className="overlay-line overlay-hint hint-keys"
+                      className="overlay-line overlay-hint overlay-quiet hint-keys"
                       data-text="H resets the high score"
                     />
                   )}

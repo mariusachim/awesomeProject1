@@ -592,6 +592,16 @@ button:disabled kbd {
   font-size: 1.125rem;
 }
 
+/* The "H resets the high score" hint is quieter than the restart/resume line (#c8c8c8 is about 10:1 on the panel). */
+.overlay-quiet {
+  margin-top: 0.3rem;
+}
+
+.overlay-quiet::after {
+  color: #c8c8c8;
+  font-size: 0.95rem;
+}
+
 /* Start screen: the action line is the boldest line of the panel. */
 .start-hint {
   margin-top: 0.4rem;
