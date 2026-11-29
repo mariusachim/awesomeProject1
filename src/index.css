@@ -1321,6 +1321,11 @@ h1,
   margin-left: 0;
 }
 
+/* The first badge keeps the normal kbd margin, so it starts on the badge column of the other lines. */
+.hint-narrow-keys kbd:first-child {
+  margin-left: 8px;
+}
+
 @media (max-width: 420px) {
   .hint-idea {
     display: block;
