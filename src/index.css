@@ -1295,8 +1295,8 @@ h1,
   left: 0;
   /* -2px: the meter starts 3px under the digit baseline (it was 1px); the row height is unchanged. */
   bottom: -2px;
-  /* Phone: the column plus 12px of the 16px gap, so the meter stops 4px short of the Length column (#603). */
-  width: calc(100% + 12px);
+  /* Phone: the column plus the 8px column-gap (the least gap, space-between only adds) minus 4px, so the meter stops 4px short of Length (#603, #695). */
+  width: calc(100% + 4px);
   height: 5px;
   border-radius: 3px;
   overflow: hidden;
