@@ -1045,6 +1045,16 @@ h1,
   button:not(.pause.primary) kbd {
     display: none;
   }
+
+  /* The badge must sit inside the border: a wider first column and a tighter badge. */
+  .controls {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .pause.primary kbd {
+    margin-left: 4px;
+    padding: 0 3px;
+  }
 }
 
 @media (max-width: 340px) {
