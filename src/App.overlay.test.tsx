@@ -169,7 +169,7 @@ test('Paused explains the special foods, and the legend is gone while running', 
 
   // then
   const legend = screen.getByTestId('food-legend')
-  expect(legend.textContent).toBe('grows the snakeslows the snakeshortens the snakeworth x3')
+  expect(legend.textContent).toBe('grows the snakeslows the snakeshortens the snakeworth x3 points')
   expect(legend.querySelectorAll('li')).toHaveLength(4)
   expect(legend.querySelectorAll('.legend-swatch[aria-hidden="true"]')).toHaveLength(4)
   expect(legend.querySelectorAll('.legend-more')).toHaveLength(3)
@@ -460,7 +460,7 @@ test('the start panel lists the special foods like the paused panel, and the leg
   const legend = screen.getByTestId('food-legend')
 
   // then
-  expect(legend.textContent).toBe('grows the snakeslows the snakeshortens the snakeworth x3')
+  expect(legend.textContent).toBe('grows the snakeslows the snakeshortens the snakeworth x3 points')
   expect(legend.querySelectorAll('li')).toHaveLength(4)
   key('ArrowRight')
   expect(screen.queryByTestId('food-legend')).toBeNull()

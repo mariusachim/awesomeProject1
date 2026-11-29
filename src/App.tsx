@@ -153,7 +153,7 @@ const LEGEND: [CSSProperties, string, string][] = [
   [FOOD_LOOK, "grows", " the snake"],
   [BONUS_LOOK, "slows", " the snake"],
   [SHRINK_LOOK, "shortens", " the snake"],
-  [GOLDEN_LOOK, "worth x3", ""],
+  [GOLDEN_LOOK, "worth x3 points", ""],
 ];
 
 const legend = (
@@ -1180,7 +1180,7 @@ export default function App() {
         )}
         {paused && (
           <p className="sr-only">
-            Diamond slows the snake, triangle shortens the snake, golden apple is worth x3
+            Diamond slows the snake, triangle shortens the snake, golden apple is worth x3 points
           </p>
         )}
         {game.score > 0 && !over && (
