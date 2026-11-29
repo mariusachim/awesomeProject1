@@ -847,12 +847,14 @@ button:focus-visible {
 }
 
 /* At 70% the #b0b0b0 labels blend to about #828282 on #161616, 4.7:1, above AA. */
-.stats-paused {
+.stats-paused,
+.stats-record .stat:not(.stat-keep) {
   opacity: 0.7;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stats {
+  .stats,
+  .stats-record .stat {
     transition: opacity 150ms;
   }
 }
