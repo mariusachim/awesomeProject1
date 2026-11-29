@@ -1091,7 +1091,7 @@ h1,
     display: grid;
     grid-template-columns: auto auto;
     justify-content: center;
-    column-gap: 0.4rem;
+    column-gap: 1.1rem;
     max-width: 100%;
     white-space: nowrap;
   }
