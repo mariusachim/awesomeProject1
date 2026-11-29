@@ -54,6 +54,8 @@ import {
   tickCount,
   boostMs,
   COUNT_MS,
+  BONUS_MOVES,
+  SHRINK_MOVES,
   HOLD_MS,
   formatTime,
   togglePause,
@@ -172,6 +174,8 @@ const legend = (
 const count = (
   testId: string,
   p: { cell: { x: number; y: number }; movesLeft: number },
+  start: number,
+  color: string,
 ) => (
   <div
     data-testid={testId}
@@ -191,6 +195,12 @@ const count = (
       pointerEvents: "none",
     }}
   >
+    <span
+      className="pickup-ring"
+      aria-hidden="true"
+      data-testid={testId.replace("count", "ring")}
+      style={{ borderColor: color, width: `${60 + (70 * p.movesLeft) / start}%`, height: `${60 + (70 * p.movesLeft) / start}%` }}
+    />
     {p.movesLeft}
   </div>
 );
@@ -983,8 +993,8 @@ export default function App() {
             "pulse",
             `Shrink fruit, ${game.shrink.movesLeft} moves left`,
           )}
-        {game.bonus && count("bonus-count", game.bonus)}
-        {game.shrink && count("shrink-count", game.shrink)}
+        {game.bonus && count("bonus-count", game.bonus, BONUS_MOVES, "#fc3")}
+        {game.shrink && count("shrink-count", game.shrink, SHRINK_MOVES, "#39f")}
         {game.count > 0 && (
           <div
             data-testid="countdown"

@@ -1399,3 +1399,18 @@ h1,
     }
   }
 }
+
+/* The ring of a bonus or shrink pickup shrinks with its moves left; the number stays. */
+.pickup-ring {
+  position: absolute;
+  box-sizing: border-box;
+  border: 2px solid;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pickup-ring {
+    transition: width 150ms linear, height 150ms linear;
+  }
+}
