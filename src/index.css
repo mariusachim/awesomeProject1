@@ -72,31 +72,15 @@ button:disabled {
   min-width: 9rem;
 }
 
-/* Name over value at every width, so "Start speed" fits the row and the button stays 44px. */
-.start-speed .mode-name,
-.start-speed .mode-value {
-  display: block;
-}
-
-.start-speed .mode-colon {
-  display: none;
-}
-
-/* Desktop: line-height 1 and 14px over 14px leave 8px above and below inside the 44px box. */
+/* Desktop: one line like Walls and Mute; room for "Started at: normal" (about 135px at 16px). The phone rules below stack name over value. */
 @media (min-width: 601px) {
   .start-speed {
-    padding-block: 1px;
-  }
-
-  .start-speed .mode-name {
-    font-size: 0.875rem;
-    line-height: 1;
+    min-width: 10.5rem;
+    white-space: nowrap;
   }
 
   .start-speed .mode-value {
-    font-size: 0.875rem;
     font-weight: bold;
-    line-height: 1;
   }
 }
 
