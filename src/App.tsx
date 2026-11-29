@@ -242,6 +242,7 @@ function Stat({
   pulse = big && value !== 0,
   gain = 0,
   beats,
+  keep,
   flash,
   fill,
   accent,
@@ -249,6 +250,7 @@ function Stat({
 }: {
   shrunk?: number; // shrink fruits eaten this run: data-shrunk plays one blue fade in CSS, and the count keys it
   accent?: string; // the meter colour: the head colour of the skin
+  keep?: boolean; // stays at full brightness while the other stats are dimmed (stats-record)
   flash?: boolean; // the score just passed the record: data-flash plays one gold fade in CSS
   fill?: number; // 0..1: a thin meter under the value, hidden from screen readers
   beats?: boolean; // the score passes the saved high score: dark gold, and data-record for who misses colour
@@ -262,7 +264,7 @@ function Stat({
 }) {
   return (
     <p
-      className={big ? "stat stat-big" : "stat"}
+      className={`${big ? "stat stat-big" : "stat"}${keep ? " stat-keep" : ""}`}
       data-record={beats || undefined}
       data-flash={flash || undefined}
       data-shrunk={shrunk || undefined}
@@ -734,7 +736,7 @@ export default function App() {
   return (
     <main>
       <h1 style={{ color: SKINS[skin].head }}>Snake</h1>
-      <div className={paused ? "stats stats-paused" : "stats"} role="group" aria-label="Game stats">
+      <div className={newBest ? "stats stats-record" : paused || over ? "stats stats-paused" : "stats"} role="group" aria-label="Game stats">
         <Stat
           label="Score"
           value={game.score}
@@ -765,6 +767,7 @@ export default function App() {
           big
           flash={record > 0 && game.score > record}
           beats={newBest}
+          keep={newBest}
         />
         <Stat
           label="Last game"
