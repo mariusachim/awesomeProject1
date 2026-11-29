@@ -39,7 +39,8 @@ button {
 button:disabled {
   color: #b0b0b0;
   background: #1e1e1e;
-  border: 2px solid #4a4a4a;
+  border: 1px solid #4a4a4a;
+  padding: 11px 21px; /* +1px each side: the box keeps the size of the enabled button */
   cursor: not-allowed;
 }
 
