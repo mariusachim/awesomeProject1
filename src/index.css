@@ -1358,6 +1358,7 @@ h1,
 @media (max-width: 420px) {
   .hint-idea {
     display: block;
+    line-height: 1.6;
   }
 
   .hint-idea.hint-narrow-keys {
