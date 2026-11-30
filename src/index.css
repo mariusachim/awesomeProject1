@@ -962,6 +962,7 @@ h1,
 
   .controls kbd {
     margin-left: 3px;
+    font-size: inherit;
   }
 
   /* Name over value, as on the phone: the inline label needs about 160px and would push the row past the board. */
