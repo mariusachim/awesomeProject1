@@ -1,0 +1,33 @@
+import { fireEvent, render } from '@testing-library/react'
+import { expect, test } from 'vitest'
+import App from './App.tsx'
+
+const help = (c: HTMLElement) => c.querySelector('.help') as HTMLElement
+
+test('the footer hints are quiet only while the snake runs', () => {
+  // given
+  const { container } = render(<App />)
+  expect(help(container).className).not.toContain('help-quiet')
+
+  // when
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+
+  // then
+  expect(help(container).className).toContain('help-quiet')
+  fireEvent.keyDown(window, { key: 'p' })
+  expect(help(container).className).not.toContain('help-quiet')
+  fireEvent.keyDown(window, { key: ' ' })
+  expect(help(container).className).toContain('help-quiet')
+})
+
+test('the footer is not quiet while the colour name shows', () => {
+  // given
+  const { container } = render(<App />)
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+
+  // when
+  fireEvent.keyDown(window, { key: 'c' })
+
+  // then
+  expect(help(container).className).not.toContain('help-quiet')
+})
