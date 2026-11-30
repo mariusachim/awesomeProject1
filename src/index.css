@@ -1119,10 +1119,9 @@ h1,
   .legend {
     display: grid;
     grid-template-columns: auto auto;
-    justify-content: center;
+    justify-content: start; /* an overflowing grid stays anchored at the panel padding, not centred past it */
     column-gap: 1.1rem;
-    max-width: 100%;
-    white-space: nowrap;
+    white-space: nowrap; /* no max-width: a percentage cap made the panel size itself too narrow */
   }
 
   /* The nowrap legend overflows a shrink-to-fit panel: grow the panel to it, capped by max-width. */
