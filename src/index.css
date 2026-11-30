@@ -1140,7 +1140,7 @@ h1,
   }
 
   /* Short labels: "shortens the snake" does not fit two columns at 320 px. Still read aloud. */
-  .legend-more {
+  .legend-the {
     position: absolute;
     width: 1px;
     height: 1px;
