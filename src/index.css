@@ -1336,6 +1336,19 @@ h1,
   }
 }
 
+/* While the snake runs the hints step back so the board holds the eye. #9a9a9a on #161616 is about 6.5:1. */
+.help-quiet,
+.help-quiet kbd {
+  color: #9a9a9a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .help,
+  .help kbd {
+    transition: color 200ms ease-out;
+  }
+}
+
 /* Each key idea stays whole. A narrow window puts the ideas on two lines. */
 .hint-idea {
   white-space: nowrap;
