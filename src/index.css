@@ -1380,9 +1380,18 @@ h1,
     margin-left: 0;
   }
 
-  /* Lines without the swatch skip its width (0.8em + 2px border + 0.4em margin), so the key badges share a column. */
-  .hint-idea:not(:has(.skin-swatch)) {
-    padding-left: calc(1.2em + 2px);
+  /* The swatch follows the C badge, so no line reserves an indent and the three badges share the left edge. */
+  .hint-idea:has(.skin-swatch) {
+    display: flex;
+    align-items: baseline;
+  }
+
+  .hint-idea:has(.skin-swatch) kbd {
+    order: -1;
+  }
+
+  .hint-idea .skin-swatch {
+    margin-left: 0.4em;
   }
 
   /* The block is centred as a whole; the lines inside start at one edge. Not on touch, where it stays hidden. */
