@@ -925,50 +925,43 @@ h1,
     margin-inline: auto;
   }
 
-  /* Each button is at least as wide as its content (the widest label swap), so text and badge keep 4px from the border. */
+  /* The row is as wide as the board in every label state: min-width 0 and a zero basis, so only the grow shares set a width and no label swap moves a button. */
   .controls button {
-    flex: 1 1 auto;
-    min-width: max-content;
-    padding-inline: 4px;
-    font-size: 0.875rem;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 3px;
+    font-size: 0.8125rem;
     white-space: nowrap;
   }
 
-  /* "Walls: solid" plus its badge needs about 125px and "Speed: normal" about 118px. The shares are fixed, so the label swaps cannot move a button. */
   .controls {
-    gap: 8px;
+    gap: 6px;
   }
 
-  /* Pause, Resume and Restart share one width, so the swap cannot move Walls or Mute. */
+  /* Shares follow the widest label of each button (Restart, Walls: solid, Unmute, Start speed). */
   .controls .pause {
-    flex: 0 0 104px;
+    flex-grow: 0.85;
   }
 
-  /* A fixed basis per button (at least the widest label): the grow shares then split the same space for every label. */
   .controls .walls {
-    flex-basis: 125px;
-    flex-grow: 1.45;
+    flex-grow: 1.15;
   }
 
-  /* "Unmute" with its icon and badge needs about 112px. The basis holds that, so the Mute/Unmute swap moves no button and the row stays inside the board. */
   .controls .mute {
-    flex-basis: 112px;
+    flex-grow: 1.05;
   }
 
   .controls .sound-icon {
-    margin-right: 4px;
+    margin-right: 3px;
   }
 
-  /* 8px each side: the nowrap "Start speed" name sizes the button, so it must not touch the border. */
   .controls .start-speed {
-    flex-basis: 114px;
-    flex-grow: 1.7;
+    flex-grow: 0.95;
     padding-block: 4px;
-    padding-inline: 8px;
   }
 
   .controls kbd {
-    margin-left: 4px;
+    margin-left: 3px;
   }
 
   /* Name over value, as on the phone: the inline label needs about 160px and would push the row past the board. */
