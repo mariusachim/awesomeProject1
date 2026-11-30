@@ -1060,10 +1060,12 @@ export default function App() {
                 <>
                   <span
                     className="overlay-line overlay-hint hint-keys start-hint"
+                    style={{ color: SKINS[skin].head }}
                     data-text="Press an arrow key or WASD to start"
                   />
                   <span
                     className="overlay-line overlay-hint hint-touch start-hint"
+                    style={{ color: SKINS[skin].head }}
                     data-text="Swipe on the board to start"
                   />
                   <span

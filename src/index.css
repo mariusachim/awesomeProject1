@@ -609,6 +609,7 @@ button:disabled kbd {
 }
 
 .start-hint::after {
+  color: inherit; /* the snake colour set inline; the head colours are all above 4.5:1 on the dark panel */
   font-weight: bold;
 }
 

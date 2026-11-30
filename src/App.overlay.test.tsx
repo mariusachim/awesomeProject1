@@ -465,3 +465,18 @@ test('the start panel lists the special foods like the paused panel, and the leg
   key('ArrowRight')
   expect(screen.queryByTestId('food-legend')).toBeNull()
 })
+
+test('the start hints take the snake colour and follow the C key', () => {
+  // given
+  render(<App />)
+  const hints = () => [...document.querySelectorAll<HTMLElement>('.start-hint')]
+  const before = hints().map((h) => h.style.color)
+
+  // when
+  key('c')
+
+  // then
+  const after = hints().map((h) => h.style.color)
+  expect(before.every(Boolean)).toBe(true)
+  expect(after).not.toEqual(before)
+})
