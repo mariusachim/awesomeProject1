@@ -963,6 +963,7 @@ h1,
   .controls .start-speed {
     flex-basis: 114px;
     flex-grow: 1.7;
+    padding-block: 4px;
     padding-inline: 8px;
   }
 
@@ -974,6 +975,7 @@ h1,
   .controls .start-speed .mode-name,
   .controls .start-speed .mode-value {
     display: block;
+    line-height: 1.1;
   }
 
   .controls .start-speed .mode-colon {
