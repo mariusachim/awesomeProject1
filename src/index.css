@@ -950,9 +950,9 @@ h1,
     flex-grow: 1.45;
   }
 
-  /* "Unmute" with its icon needs about 76px: a 4px icon gap and an 84px basis leave 4px free each side. */
+  /* "Unmute" with its icon and badge needs about 112px. The basis holds that, so the Mute/Unmute swap moves no button and the row stays inside the board. */
   .controls .mute {
-    flex-basis: 84px;
+    flex-basis: 112px;
   }
 
   .controls .sound-icon {
@@ -968,6 +968,16 @@ h1,
 
   .controls kbd {
     margin-left: 4px;
+  }
+
+  /* Name over value, as on the phone: the inline label needs about 160px and would push the row past the board. */
+  .controls .start-speed .mode-name,
+  .controls .start-speed .mode-value {
+    display: block;
+  }
+
+  .controls .start-speed .mode-colon {
+    display: none;
   }
 
   .stat-value {
