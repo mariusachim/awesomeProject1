@@ -150,11 +150,11 @@ const SHRINK_LOOK: CSSProperties = {
   clipPath: "polygon(50% 5%, 95% 95%, 5% 95%)",
 };
 
-// The tail is dropped on a phone (CSS), so a label never outgrows the panel.
+// "the" is dropped on a phone (CSS), so a label never outgrows the panel.
 const LEGEND: [CSSProperties, string, string][] = [
-  [FOOD_LOOK, "grows", " the snake"],
-  [BONUS_LOOK, "slows", " the snake"],
-  [SHRINK_LOOK, "shortens", " the snake"],
+  [FOOD_LOOK, "grows", "snake"],
+  [BONUS_LOOK, "slows", "snake"],
+  [SHRINK_LOOK, "shortens", "snake"],
   [GOLDEN_LOOK, "worth x3 points", ""],
 ];
 
@@ -164,7 +164,7 @@ const legend = (
       <li key={text}>
         <span className={`legend-swatch${look === GOLDEN_LOOK ? " golden-glow" : ""}`} style={look} aria-hidden="true" />
         {text}
-        {more && <span className="legend-more">{more}</span>}
+        {more && <>{" "}<span className="legend-the">the </span>{more}</>}
       </li>
     ))}
   </ul>
