@@ -1052,9 +1052,9 @@ h1,
   display: none;
 }
 
-/* A narrow non-touch window: the key hints would crowd the labels. Resume and Restart keep theirs, as the panel names the key. */
+/* A narrow non-touch window: the key hints would crowd the labels. Pause, Resume and Restart keep theirs, as the player learns the key before the run. */
 @media (max-width: 420px) {
-  button:not(.pause.primary) kbd {
+  button:not(.pause) kbd {
     display: none;
   }
 
@@ -1063,7 +1063,7 @@ h1,
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
   }
 
-  .pause.primary kbd {
+  .pause kbd {
     margin-left: 4px;
     padding: 0 3px;
   }
