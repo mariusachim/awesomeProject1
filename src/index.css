@@ -654,6 +654,7 @@ button:disabled kbd {
     display: block;
     background: #7fdc7f;
     border-radius: 30%; /* same as the snake body cells (App.tsx) */
+    transform: scale(0.72); /* the tail's cross width (tailShape in game.ts) */
     pointer-events: none;
     animation: ghost 400ms ease-out forwards;
   }
