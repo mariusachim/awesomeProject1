@@ -1169,8 +1169,8 @@ export default function App() {
               <kbd>Arrows</kbd> or <kbd>WASD</kbd> move
             </span>
             <span className="hint-idea">
-              {swatch}
-              <kbd>C</kbd> changes the snake colour
+              <kbd>C</kbd>
+              {swatch} changes the snake colour
             </span>
             <span className="hint-idea hint-narrow-keys">
               <kbd>P</kbd> pauses · <kbd>B</kbd> walls · <kbd>M</kbd> mute
