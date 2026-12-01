@@ -23,7 +23,7 @@ test('before a game ends Last game shows a dash', () => {
 
   // then
   expect(screen.getByText('Last game')).toBeTruthy()
-  expect(screen.getByText('–', { selector: '.stat-value' })).toBeTruthy()
+  expect(screen.getAllByText('–', { selector: '.stat-value.stat-muted' })).toBeTruthy()
 })
 
 test('the score of a finished game shows as Last after a restart', () => {
@@ -57,7 +57,7 @@ test('a reload forgets the last score', () => {
   render(<App />)
 
   // then
-  expect(screen.getByText('–', { selector: '.stat-value' })).toBeTruthy()
+  expect(screen.getAllByText('–', { selector: '.stat-value.stat-muted' })).toBeTruthy()
   expect(screen.getByText('Last game: none')).toBeTruthy()
 })
 
@@ -139,4 +139,22 @@ test('B at game over shows the score once as Last game, and the next run keeps i
 
   // then
   expect(screen.getByText(`Last game: ${points}`)).toBeTruthy()
+})
+
+test('a fresh visit shows High score as a muted dash, and a saved score as a number', () => {
+  // given / when
+  const first = render(<App />)
+
+  // then
+  expect(screen.getByText('High score: none').closest('p')!.querySelector('.stat-value')!.className).toContain('stat-muted')
+  first.unmount()
+
+  // given
+  localStorage.setItem('snake.highScore', '7')
+
+  // when
+  render(<App />)
+
+  // then
+  expect(screen.getByText('High score: 7').closest('p')!.querySelector('.stat-value')!.className).not.toContain('stat-muted')
 })

@@ -766,9 +766,11 @@ export default function App() {
         />
         <Stat
           label="High score"
-          value={highScore}
-          spoken={`High score: ${highScore}`}
+          value={highScore || "–"}
+          spoken={`High score: ${highScore || "none"}`}
           big
+          muted={highScore === 0}
+          pulse={highScore !== 0}
           flash={record > 0 && game.score > record}
           beats={newBest}
           keep={newBest}

@@ -470,7 +470,7 @@ test('shows a high score of 0 on the first visit', () => {
   render(<App />)
 
   // then
-  expect(screen.getByText('High score: 0')).toBeTruthy()
+  expect(screen.getByText('High score: none')).toBeTruthy()
 })
 
 test('the high score follows the score at once and survives a restart and a reload', () => {
@@ -586,7 +586,7 @@ test('a bad stored high score shows 0', () => {
   render(<App />)
 
   // then
-  expect(screen.getByText('High score: 0')).toBeTruthy()
+  expect(screen.getByText('High score: none')).toBeTruthy()
 })
 
 const modeButton = (label: string) => screen.getByRole('button', { name: `Walls: ${label}` })
@@ -866,7 +866,7 @@ test('the score, the speed and the high score sit in one labelled stats group', 
   const stats = within(screen.getByRole('group', { name: 'Game stats' }))
   expect(stats.getByText('Score: 0')).toBeTruthy()
   expect(stats.getByText('Speed 1')).toBeTruthy()
-  expect(stats.getByText('High score: 0')).toBeTruthy()
+  expect(stats.getByText('High score: none')).toBeTruthy()
 })
 
 test('the speed level goes back to 1 on restart', () => {
