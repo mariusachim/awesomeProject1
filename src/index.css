@@ -1212,6 +1212,10 @@ h1,
   }
 }
 
+.hint-idea .skin-swatch {
+  margin-left: 0.4em;
+}
+
 .skin-swatch {
   display: inline-block;
   width: 0.8em;
@@ -1400,14 +1404,6 @@ h1,
   .hint-idea:has(.skin-swatch) {
     display: flex;
     align-items: baseline;
-  }
-
-  .hint-idea:has(.skin-swatch) kbd {
-    order: -1;
-  }
-
-  .hint-idea .skin-swatch {
-    margin-left: 0.4em;
   }
 
   /* The block is centred as a whole; the lines inside start at one edge. Not on touch, where it stays hidden. */

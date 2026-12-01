@@ -200,7 +200,7 @@ test('the footer swatch pulses on each C press and restarts on the next', () => 
   expect(second).not.toBe(first)
 })
 
-test('the footer swatch sits directly before the C key, not before Arrows', () => {
+test('the footer swatch sits directly after the C key, not after Arrows', () => {
   // given
   const { container } = render(<App />)
 
@@ -208,6 +208,6 @@ test('the footer swatch sits directly before the C key, not before Arrows', () =
   const swatch = screen.getByTestId('skin-swatch')
 
   // then
-  expect(swatch.nextElementSibling?.textContent).toBe('C')
+  expect(swatch.previousElementSibling?.textContent).toBe('C')
   expect(container.querySelector('.hint-idea:first-child [data-testid="skin-swatch"]')).toBeNull()
 })
