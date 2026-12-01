@@ -499,6 +499,23 @@ button:disabled kbd {
   text-wrap: balance;
 }
 
+/* The cause line is for the phone only; desktop keeps the one-line label. */
+.overlay-cause {
+  display: none;
+}
+
+/* Phone: "Game over" is the heading, as big as "Paused"; the cause is a quiet line below it. */
+@media (max-width: 600px) {
+  .board-overlay:not(.board-overlay-under) .overlay-panel[data-heading]::before {
+    content: attr(data-heading);
+    font-size: 2rem;
+  }
+
+  .board-overlay:not(.board-overlay-under) .overlay-cause {
+    display: block;
+  }
+}
+
 /* Balance wrapped lines so no word is left alone on the last line. */
 .overlay-line {
   text-align: center;

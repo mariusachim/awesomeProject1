@@ -1054,6 +1054,7 @@ export default function App() {
             <div
               className={`overlay-panel ${panelShift(game) ? `panel-${panelShift(game)}` : ""}`}
               style={panelShift(game) ? { maxWidth: `calc(100% - ${panelShift(game) === "left" ? SIZE - game.food.x : game.food.x + 1} * var(--cell) - 4px)` } : undefined}
+              data-heading={over ? "Game over" : undefined}
               data-label={over ? `Game over: ${crashReason(game)}` : paused || (leaving && fading === "paused") ? "Paused" : undefined}
             >
               {(ready || (leaving && fading === "ready")) && (
@@ -1081,6 +1082,7 @@ export default function App() {
               )}
               {over && (
                 <>
+                  <span className="overlay-line overlay-cause" data-text={crashReason(game)} />
                   <span
                     className="overlay-line overlay-score"
                     data-text={`Final score: ${game.score}`}

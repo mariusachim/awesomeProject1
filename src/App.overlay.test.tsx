@@ -156,7 +156,7 @@ test('game over shows the final score and a restart hint on the board', () => {
   crash()
 
   // then
-  expect(lines()).toEqual(['Final score: 0', 'Steer to the apple to score your first point.', 'Press Enter or R to restart', 'Tap Restart'])
+  expect(lines()).toEqual(['you hit the wall', 'Final score: 0', 'Steer to the apple to score your first point.', 'Press Enter or R to restart', 'Tap Restart'])
 })
 
 test('Paused explains the special foods, and the legend is gone while running', () => {
@@ -479,4 +479,18 @@ test('the start hints take the snake colour and follow the C key', () => {
   const after = hints().map((h) => h.style.color)
   expect(before.every(Boolean)).toBe(true)
   expect(after).not.toEqual(before)
+})
+
+test('game over has a separate cause line for the phone heading', () => {
+  // given
+  render(<App />)
+  key('ArrowUp')
+
+  // when
+  act(() => vi.advanceTimersByTime(200 * 30))
+
+  // then
+  const panel = overlay()?.querySelector('.overlay-panel')
+  expect(panel?.getAttribute('data-heading')).toBe('Game over')
+  expect(panel?.querySelector('.overlay-cause')?.getAttribute('data-text')).toBe('you hit the wall')
 })
