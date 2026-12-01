@@ -1042,6 +1042,12 @@ h1,
   line-height: 1;
 }
 
+/* The empty dash is one size in every stat; a real big value keeps its size. */
+.stat-big .stat-value.stat-muted {
+  font-size: 1.5rem;
+  line-height: inherit;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
