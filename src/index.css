@@ -716,7 +716,7 @@ button:disabled kbd {
   }
 
   .snake-dead {
-    transition: filter 300ms;
+    transition: filter 600ms ease-out;
   }
 
   /* Transform does not change the layout, so nothing else on the page moves. */
