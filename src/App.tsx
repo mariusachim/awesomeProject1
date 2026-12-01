@@ -1129,11 +1129,11 @@ export default function App() {
               {(paused || (leaving && fading === "paused")) && (
                 <>
                   <span
-                    className="overlay-line overlay-hint overlay-quiet hint-keys"
+                    className="overlay-line overlay-hint overlay-resume hint-keys"
                     data-text="Press Space or P to resume"
                   />
                   <span
-                    className="overlay-line overlay-hint hint-touch"
+                    className="overlay-line overlay-hint overlay-resume hint-touch"
                     data-text="Tap Resume"
                   />
                   {legend}
