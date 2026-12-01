@@ -1222,3 +1222,12 @@ test('the first apple is ahead of the head for any random pick', () => {
   // then
   for (const g of games) expect(g.food.x).toBeGreaterThan(g.snake[0].x)
 })
+
+test('paused: a body cell on the last legend row stays under the panel text, the head stays above', () => {
+  // given
+  const s = state({ status: 'paused', snake: [{ x: 7, y: 8 }, { x: 7, y: 7 }], food: { x: 3, y: 12 } })
+  // when / then
+  expect(edge(s)).toBe('top')
+  expect(snakeAbovePanel(s, 7, false)).toBe(false)
+  expect(snakeAbovePanel(s, 6, false)).toBe(true)
+})

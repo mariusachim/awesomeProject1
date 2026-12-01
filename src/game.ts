@@ -8,9 +8,10 @@ type Edge = 'top' | 'bottom'
 const PANEL_ROWS = { over: 6, paused: 8, ready: 6 }
 const panelRows = (status: string) => (status === 'over' ? PANEL_ROWS.over : status === 'ready' ? PANEL_ROWS.ready : PANEL_ROWS.paused)
 const covers = (edge: Edge, rows: number, y: number) => (edge === 'top' ? y < rows : y >= SIZE - rows)
-// The two rows at the panel's far end hold the paused title; a body cell there would cut the text.
+// The two rows at the panel's far end hold the paused title, and the paused panel's last row holds the last legend line; a body cell there would cut the text.
 const TITLE_ROWS = 2
-const onTitle = (edge: Edge, rows: number, y: number) => covers(edge, rows, y) && (edge === 'top' ? y < TITLE_ROWS : y < SIZE - rows + TITLE_ROWS)
+const onTitle = (edge: Edge, rows: number, y: number, status = 'paused') =>
+  covers(edge, rows, y) && (edge === 'top' ? y < TITLE_ROWS || (status === 'paused' && y === rows - 1) : y < SIZE - rows + TITLE_ROWS || (status === 'paused' && y === SIZE - 1))
 
 // The overlay panel goes to the edge away from the head; it also keeps off the food and the body.
 export function overlayEdge(s: { status: 'ready' | 'running' | 'paused' | 'over'; snake: { y: number }[]; food: { y: number } }): Edge {
@@ -33,7 +34,7 @@ export function panelCoversRow(s: Parameters<typeof overlayEdge>[0], y: number):
 
 // A body cell paints above the panel, except on the title rows (the head always does).
 export const snakeAbovePanel = (s: Parameters<typeof overlayEdge>[0], y: number, head: boolean): boolean =>
-  panelCoversRow(s, y) && (head || !onTitle(overlayEdge(s), panelRows(s.status), y))
+  panelCoversRow(s, y) && (head || !onTitle(overlayEdge(s), panelRows(s.status), y, s.status))
 
 // When the panel has to cover the food row, the food stays visible beside it.
 export const panelCoversFood = (s: Parameters<typeof overlayEdge>[0]): boolean => panelCoversRow(s, s.food.y)
