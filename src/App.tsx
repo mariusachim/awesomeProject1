@@ -296,7 +296,7 @@ function Stat({
   );
 }
 
-const LOCKED = "Pick the start speed on the start screen, before the first move";
+const LOCKED = "Pick the start speed before the first move or after game over";
 
 export default function App() {
   const [game, setGame] = useState(() =>
@@ -327,7 +327,12 @@ export default function App() {
   // The record counts the snake of a finished game; a missing or bad saved value loads as 0.
   if (over && length > longest) setLongest(length);
   const ready = game.status === "ready";
-  const speedName = ready ? "Start speed" : "Started at";
+  const pickable = ready || over;
+  const speedName = pickable ? "Start speed" : "Started at";
+  // The speed the shown run was played at: choosing the next speed at game over must not change the dead run.
+  const [played, setPlayed] = useState(start);
+  if (!over && played !== start) setPlayed(start);
+  const pace = over ? played : start;
   // Keeps the start or paused panel mounted for 150 ms after the game runs, so it fades out.
   const [was, setWas] = useState(game.status);
   const [fading, setFading] = useState<"ready" | "paused" | null>(null);
@@ -751,10 +756,10 @@ export default function App() {
         />
         <Stat
           label="Speed"
-          value={levelOf(game.score, start)}
-          spoken={`Speed ${levelOf(game.score, start)}`}
-          pulse={levelOf(game.score, start) !== 1}
-          fill={speedFill(levelOf(game.score, start))}
+          value={levelOf(game.score, pace)}
+          spoken={`Speed ${levelOf(game.score, pace)}`}
+          pulse={levelOf(game.score, pace) !== 1}
+          fill={speedFill(levelOf(game.score, pace))}
           accent={SKINS[skin].head}
         />
         <Stat
@@ -841,9 +846,9 @@ export default function App() {
         <button
           className="start-speed"
           aria-label={`${speedName}: ${start}`}
-          disabled={!ready}
-          title={ready ? undefined : LOCKED}
-          aria-describedby={ready ? undefined : "start-speed-why"}
+          disabled={!pickable}
+          title={pickable ? undefined : LOCKED}
+          aria-describedby={pickable ? undefined : "start-speed-why"}
           onClick={cycleStart}
           onKeyDown={ownKeys(cycleStart)}
         >
@@ -852,7 +857,7 @@ export default function App() {
           </span>
           <span className="mode-value">{start}</span>
         </button>
-        {!ready && (
+        {!pickable && (
           <span id="start-speed-why" className="sr-only">
             {LOCKED}
           </span>
