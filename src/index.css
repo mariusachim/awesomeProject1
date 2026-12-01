@@ -633,11 +633,13 @@ button:disabled kbd {
   column-gap: 1.2rem;
 }
 
-.overlay-restart {
+.overlay-restart,
+.overlay-resume {
   margin-top: 0.4rem;
 }
 
-.overlay-restart::after {
+.overlay-restart::after,
+.overlay-resume::after {
   font-weight: bold;
 }
 
