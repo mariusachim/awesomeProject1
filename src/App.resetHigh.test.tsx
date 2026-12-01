@@ -13,7 +13,7 @@ afterEach(() => {
   vi.restoreAllMocks()
 })
 
-const shown = () => screen.getByText(/^High score: \d+$/).textContent
+const shown = () => screen.getByText(/^High score: (\d+|none)$/).textContent
 const press = (key: string) => fireEvent.keyDown(window, { key })
 
 test('H resets the high score while paused, and it stays reset after a reload', () => {
@@ -27,10 +27,10 @@ test('H resets the high score while paused, and it stays reset after a reload', 
   press('h')
 
   // then
-  expect(shown()).toBe('High score: 0')
+  expect(shown()).toBe('High score: none')
   unmount()
   render(<App />)
-  expect(shown()).toBe('High score: 0')
+  expect(shown()).toBe('High score: none')
 })
 
 test('H resets the high score while waiting for the first key, without starting', () => {
@@ -41,7 +41,7 @@ test('H resets the high score while waiting for the first key, without starting'
   press('H')
 
   // then
-  expect(shown()).toBe('High score: 0')
+  expect(shown()).toBe('High score: none')
   expect(screen.getByRole('status').textContent).toContain('to start')
 })
 
@@ -69,7 +69,7 @@ test('H resets the high score when the game is over', () => {
   press('h')
 
   // then
-  expect(shown()).toBe('High score: 0')
+  expect(shown()).toBe('High score: none')
 })
 
 test('the paused panel hints at the reset key', () => {

@@ -150,7 +150,7 @@ test('game over shows no gap line on a first run', () => {
   expect(document.querySelector(GAP)).toBeNull()
 })
 
-const flash = () => screen.getByText(/^High score: \d+$/).closest('p')!.getAttribute('data-flash')
+const flash = () => screen.getByText(/^High score: (\d+|none)$/).closest('p')!.getAttribute('data-flash')
 
 test('the high score stat is flagged to flash once the score passes a saved record, not before', () => {
   // given
@@ -188,7 +188,7 @@ test('the high score stat is not flagged when there was no saved record', () => 
   expect(flash()).toBeNull()
 })
 
-const highStat = () => screen.getByText(/^High score: \d+$/).closest('p')!
+const highStat = () => screen.getByText(/^High score: (\d+|none)$/).closest('p')!
 
 test('the high score stat stays marked at game over with a new record, and not after a restart', () => {
   // given
