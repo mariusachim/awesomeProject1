@@ -1379,12 +1379,13 @@ h1,
 }
 
 /* Each key idea stays whole. A narrow window puts the ideas on two lines. */
+/* The two groups plus this gap must stay within the board width (484 px at 1280x800, #754). */
 .hint-idea {
   white-space: nowrap;
 }
 
 .hint-idea + .hint-idea {
-  margin-left: 12px;
+  margin-left: 8px;
 }
 
 /* The buttons lose their key badges at 420 px, so the footer names P, B and M there. */
