@@ -1148,7 +1148,8 @@ h1,
     display: grid;
     grid-template-columns: auto auto;
     justify-content: start; /* an overflowing grid stays anchored at the panel padding, not centred past it */
-    column-gap: 1.1rem;
+    column-gap: 0.5rem;
+    font-size: 0.85rem; /* the legend must fit the panel capped by the food side (#750) */
     white-space: nowrap; /* no max-width: a percentage cap made the panel size itself too narrow */
   }
 
@@ -1158,7 +1159,9 @@ h1,
   }
 
   .legend-swatch {
-    margin-right: 0.2rem;
+    width: 0.85rem;
+    height: 0.85rem;
+    margin-right: 0.15rem;
   }
 
   /* Short labels: "shortens the snake" does not fit two columns at 320 px. Still read aloud. */
