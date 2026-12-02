@@ -1077,7 +1077,11 @@ export default function App() {
                     data-text="Swipe on the board to start"
                   />
                   <span
-                    className="overlay-line overlay-hint"
+                    className="overlay-line overlay-hint hint-keys"
+                    data-text={`${wallsHint(game.wrap)} · B changes`}
+                  />
+                  <span
+                    className="overlay-line overlay-hint hint-touch"
                     data-text={wallsHint(game.wrap)}
                   />
                   <span
