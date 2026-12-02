@@ -1393,7 +1393,8 @@ h1,
   display: none;
 }
 
-/* The dot sits between two spaces; the kbd margin would make the gap after it wider. */
+/* "or" and the dots sit between two spaces; a kbd margin after them would make that gap wider. */
+.hint-idea kbd + kbd,
 .hint-narrow-keys kbd {
   margin-left: 0;
 }
