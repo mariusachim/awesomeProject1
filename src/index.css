@@ -153,24 +153,18 @@ button:disabled kbd {
     /* Free height splits above and below the column; a short phone still grows past it. */
     min-height: 100vh;
     min-height: 100dvh;
-    justify-content: center;
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
   }
 
+  /* The row sits at the bottom, under the thumb; the free height goes above it. A short phone has none and scrolls. */
   .controls {
-    order: 1;
-    /* A swipe near the board edge must not land on a button; short phones keep 12px so they do not scroll more. */
-    margin: 28px 0 0;
+    order: 2;
+    margin: auto 0 0;
     width: 100%;
     gap: 8px;
     /* Fixed shares: the label text never sets a width, so no button moves when a label swaps. */
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 0.9fr) minmax(0, 1.2fr);
-  }
-
-  @media (max-height: 740px) {
-    .controls {
-      margin-top: 12px;
-    }
   }
 
   .controls button {
@@ -222,7 +216,7 @@ button:disabled kbd {
 
   .help,
   .messages {
-    order: 2;
+    order: 1;
   }
 
   /* Tall phones: the gap above the hint matches the one above the row; short phones keep the small gap. */
