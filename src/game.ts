@@ -22,6 +22,8 @@ export function overlayEdge(s: { status: 'ready' | 'running' | 'paused' | 'over'
   const cost = (e: Edge) =>
     SIZE * SIZE * foodW * +covers(e, rows, s.food.y) +
     SIZE * SIZE * headW * +covers(e, rows, s.snake[0].y) +
+    // Game over: the head and the neck keep a full cell from the panel border; this beats the food.
+    (s.status === 'over' ? 300 * s.snake.slice(0, 2).filter((c) => covers(e, rows + 1, c.y)).length : 0) +
     s.snake.filter((c) => covers(e, rows, c.y)).length +
     (s.status === 'paused' ? 10 * s.snake.slice(1).filter((c) => onTitle(e, rows, c.y)).length : 0)
   const other: Edge = away === 'top' ? 'bottom' : 'top'

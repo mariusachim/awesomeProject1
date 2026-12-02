@@ -689,6 +689,20 @@ test('the panel counts its full height: food 5 rows from the bottom edge is cove
   expect(edge({ status: 'paused', snake: [{ x: 7, y: 1 }], food: { x: 3, y: SIZE - 4 } })).toBe('bottom')
 })
 
+test('game over keeps a full cell between the panel and the head, also when the food is under the other edge', () => {
+  // given: the head on row 8 is next to a bottom panel (rows 9-14); the food is under the top panel
+  const s = { status: 'over' as const, snake: [{ x: 14, y: 8 }, { x: 13, y: 8 }], food: { x: 3, y: 2 } }
+  // when / then
+  expect(edge(s)).toBe('top')
+})
+
+test('game over keeps a full cell between the panel and the head, from a top panel, also when the food is under the other edge', () => {
+  // given: the head on row 6 is next to a top panel (rows 0-5); the food is under the bottom panel
+  const s = { status: 'over' as const, snake: [{ x: 14, y: 6 }, { x: 13, y: 6 }], food: { x: 3, y: 12 } }
+  // when / then
+  expect(edge(s)).toBe('bottom')
+})
+
 test('game over keeps the old rule', () => {
   // given / when / then
   expect(edge({ status: 'over', snake: [{ x: 7, y: 1 }], food: { x: 3, y: 1 } })).toBe('bottom')
