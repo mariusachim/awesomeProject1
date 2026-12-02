@@ -154,3 +154,22 @@ test('Ctrl+B does not switch the walls mode', () => {
   // then
   expect(walls('solid')).toBeTruthy()
 })
+
+test('the keyboard start panel ends the Walls line with B changes, in both modes; the touch line has no key hint', () => {
+  // given
+  render(<App />)
+  const panel = () => screen.getByTestId('board-overlay').querySelector('.overlay-panel')!
+  const keyLine = () => panel().querySelector('.hint-keys[data-text^="Walls"]')?.getAttribute('data-text')
+  const touchLine = () => panel().querySelector('.hint-touch[data-text^="Walls"]')?.getAttribute('data-text')
+
+  // when / then
+  expect(keyLine()).toBe(SOLID + ' · B changes')
+  expect(touchLine()).toBe(SOLID)
+
+  // when
+  fireEvent.keyDown(window, { key: 'b' })
+
+  // then
+  expect(keyLine()).toBe(WRAP + ' · B changes')
+  expect(touchLine()).toBe(WRAP)
+})
