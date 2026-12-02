@@ -244,3 +244,18 @@ test('a muted new high score makes no sound', () => {
   // then
   expect(freqs.length).toBe(0)
 })
+
+test('both sound states draw the speaker in the same cropped box, hidden from assistive tech', () => {
+  // given
+  render(<App />)
+  const box = () => document.querySelector('.sound-icon')!
+  const on = box().getAttribute('viewBox')
+
+  // when
+  fireEvent.keyDown(window, { key: 'm' })
+
+  // then
+  expect(on).toBe('0.5 2 15 12')
+  expect(box().getAttribute('viewBox')).toBe(on)
+  expect(box().getAttribute('aria-hidden')).toBe('true')
+})

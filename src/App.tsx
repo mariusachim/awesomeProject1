@@ -829,14 +829,14 @@ export default function App() {
           <svg
             className="sound-icon"
             data-testid={muted ? "sound-off" : "sound-on"}
-            viewBox="0 0 16 16"
+            viewBox="0.5 2 15 12"
             aria-hidden="true"
           >
             <path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor" />
             <path
               d={muted ? "M11 5l4 6M15 5l-4 6" : "M11 5.5q2 2.5 0 5M13 3.5q4 4.5 0 9"}
               stroke="currentColor"
-              strokeWidth="1.5"
+              strokeWidth="1.6"
               fill="none"
             />
           </svg>
