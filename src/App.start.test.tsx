@@ -162,3 +162,17 @@ test('changing the speed at game over survives blocked storage', () => {
   expect(() => fireEvent.click(btn('normal'))).not.toThrow()
   expect(btn('fast')).toBeTruthy()
 })
+
+test('each press bumps the new value word once, and a fresh load does not', () => {
+  // given
+  render(<App />)
+  const word = () => btn(screen.getByRole('button', { name: /Start speed/ }).getAttribute('aria-label')!.split(': ')[1]).querySelector('.mode-value')!
+  expect(word().classList.contains('bump')).toBe(false)
+
+  // when
+  fireEvent.click(btn('normal'))
+
+  // then
+  expect(word().textContent).toBe('fast')
+  expect(word().classList.contains('bump')).toBe(true)
+})
