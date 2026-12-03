@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { tabTitle, tailShape, type Dir, type GameState, aheadCell, countdownCell, nearWall, foodKind, GOLDEN_CHANCE, isMilestone,trailAfter, formatTime,SHRINK_MOVES, SIZE, placeShrink, placeRock, mealPoints, cellShade, keyToDir, newGame, crashReason, crashTip, hitWall, overlayEdge, panelCoversFood, panelCoversRow, snakeAbovePanel, panelShift, pauseIfRunning, placeBonus, placeFood, speedLevel, step, tickMs, boostMs, togglePause, turn } from './game.ts'
+import { tabTitle, tailShape, type Dir, type GameState, aheadCell, countdownCell, nearWall, foodKind, GOLDEN_CHANCE, isMilestone,trailAfter, formatTime,SHRINK_MOVES, SIZE, placeShrink, placeRock, mealPoints, cellShade, keyToDir, newGame, crashReason, crashTip, hitWall, overlayEdge, dropTip, panelCoversFood, panelCoversRow, snakeAbovePanel, panelShift, pauseIfRunning, placeBonus, placeFood, speedLevel, step, tickMs, boostMs, togglePause, turn } from './game.ts'
 
 const state = (over: Partial<GameState>): GameState => ({
   snake: [{ x: 5, y: 5 }, { x: 4, y: 5 }, { x: 3, y: 5 }],
@@ -709,9 +709,9 @@ test('game over keeps the old rule', () => {
   expect(edge({ status: 'over', snake: [{ x: 7, y: 13 }], food: { x: 3, y: SIZE - 1 } })).toBe('top')
 })
 
-test('game over panel covers 7 rows: food in the 7th row from the bottom sends it to the top', () => {
+test('game over panel covers 6 rows on the middle row (no tip): food in the 6th row from the bottom sends it to the top', () => {
   // given / when / then
-  expect(edge({ status: 'over', snake: [{ x: 7, y: 7 }], food: { x: 3, y: 8 } })).toBe('top')
+  expect(edge({ status: 'over', snake: [{ x: 7, y: 7 }], food: { x: 3, y: 9 } })).toBe('top')
   expect(edge({ status: 'over', snake: [{ x: 7, y: 7 }], food: { x: 3, y: 7 } })).toBe('bottom')
 })
 
@@ -1253,4 +1253,17 @@ test('paused: a body cell on the last legend row stays under the panel text, the
   expect(edge(s)).toBe('top')
   expect(snakeAbovePanel(s, 7, false)).toBe(false)
   expect(snakeAbovePanel(s, 6, false)).toBe(true)
+})
+
+test('game over on the middle row drops the tip, so the panel clears the head', () => {
+  // given: a zero-score crash at the right wall on the middle row
+  const s = state({ status: 'over', snake: [{ x: 14, y: 7 }, { x: 13, y: 7 }], food: { x: 3, y: 2 } })
+  // when
+  const edgeOf = overlayEdge(s)
+  // then
+  expect(dropTip(s)).toBe(true)
+  expect(panelCoversRow(s, 7)).toBe(false)
+  expect(edgeOf).toBe('bottom')
+  expect(dropTip({ ...s, snake: [{ y: 6 }] })).toBe(false)
+  expect(dropTip({ ...s, status: 'paused' })).toBe(false)
 })

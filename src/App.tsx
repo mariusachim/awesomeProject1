@@ -43,6 +43,7 @@ import {
   countdownCell,
   crashReason,
   crashTip,
+  dropTip,
   hitWall,
   panelCoversRow,
   snakeAbovePanel,
@@ -1120,7 +1121,7 @@ export default function App() {
                       data-text="New high score!"
                     />
                   )}
-                  {tip && <span className="overlay-line overlay-detail" data-text={tip} />}
+                  {tip && !dropTip(game) && <span className="overlay-line overlay-detail" data-text={tip} />}
                   <span
                     className="overlay-line overlay-hint overlay-restart hint-keys"
                     data-text="Press Enter or R to restart"
