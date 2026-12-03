@@ -3,16 +3,16 @@ export const KEY = 'snake.skin'
 // Head, body and head outline per colour; the outline is a light tint so the head stays outlined.
 export const SKINS = {
   green: { head: '#7e7', body: '#2a2', outline: '#efe' },
-  blue: { head: '#6af', body: '#26c', outline: '#def' },
-  purple: { head: '#c8f', body: '#82c', outline: '#f0e6ff' },
+  blue: { head: '#6af', body: '#49e', outline: '#def' },
+  purple: { head: '#c8f', body: '#b6f', outline: '#f0e6ff' },
   orange: { head: '#fa5', body: '#d70', outline: '#ffe8d0' },
 }
 export type Skin = keyof typeof SKINS
 const NAMES = Object.keys(SKINS) as Skin[]
 
-const TAIL_SHADE = 0.65
+const TAIL_SHADE = 0.85
 
-// Body segment `index` (1 = next to the head) fades linearly to 65% of the base colour at the tail.
+// Body segment `index` (1 = next to the head) fades linearly to 85% of the base colour at the tail.
 export function bodyShade(color: string, index: number, length: number): string {
   if (index <= 1 || length <= 2) return color
   const f = 1 - (1 - TAIL_SHADE) * Math.min(1, (index - 1) / (length - 2))
