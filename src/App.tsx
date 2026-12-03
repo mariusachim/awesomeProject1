@@ -23,7 +23,7 @@ import {
   saveSkin,
 } from "./skin.ts";
 import { loadWrap, saveWrap } from "./wallsMode.ts";
-import { levelOf, loadStart, nextStart, paced, saveStart, speedFill } from "./startSpeed.ts";
+import { levelOf, loadStart, nextStart, meterFill, paced, saveStart } from "./startSpeed.ts";
 import { eatHz, loadMuted, play, playRecord, saveMuted, vibrate } from "./sound.ts";
 import {
   aheadCell,
@@ -764,7 +764,7 @@ export default function App() {
           value={levelOf(game.score, pace)}
           spoken={`Speed ${levelOf(game.score, pace)}`}
           pulse={levelOf(game.score, pace) !== 1}
-          fill={speedFill(levelOf(game.score, pace))}
+          fill={meterFill(game.score, pace)}
           accent={SKINS[skin].head}
         />
         <Stat

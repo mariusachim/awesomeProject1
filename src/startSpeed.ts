@@ -38,3 +38,9 @@ export function saveStart(start: StartSpeed): void {
 
 // How far the speed can still rise: 0..1, and 1 at MAX.
 export const speedFill = (level: number | 'MAX'): number => (level === 'MAX' ? 1 : level / TOP_LEVEL)
+
+// A slow start fills half of the first segment, and the fill grows to the full segment at paced 0.
+export const meterFill = (score: number, start: StartSpeed): number => {
+  const p = paced(score, start)
+  return p < 0 ? speedFill(1) * (1 + p / (2 * -SHIFT.slow)) : speedFill(levelOf(score, start))
+}
