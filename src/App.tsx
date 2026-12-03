@@ -164,8 +164,10 @@ const legend = (
     {LEGEND.map(([look, text, more]) => (
       <li key={text}>
         <span className={`legend-swatch${look === GOLDEN_LOOK ? " golden-glow" : ""}`} style={look} aria-hidden="true" />
-        {text}
-        {more && <>{" "}<span className="legend-the">the </span>{more}</>}
+        <span>
+          {text}
+          {more && <>{" "}<span className="legend-the">the </span>{more}</>}
+        </span>
       </li>
     ))}
   </ul>
