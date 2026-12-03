@@ -1341,11 +1341,11 @@ h1,
 .stat-meter {
   position: absolute;
   left: 0;
-  /* -2px: the meter starts 3px under the digit baseline (it was 1px); the row height is unchanged. */
-  bottom: -2px;
+  /* -5px: the meter starts 3px under the digit baseline and is 8px high; it is absolute, so the row height is unchanged. */
+  bottom: -5px;
   /* Phone: the column plus the 8px column-gap (the least gap, space-between only adds) minus 4px, so the meter stops 4px short of Length (#603, #695). */
   width: calc(100% + 4px);
-  height: 5px;
+  height: 8px;
   border-radius: 3px;
   overflow: hidden;
   /* #6b6b6b on #161616 is about 3.4:1 (WCAG 1.4.11). */
@@ -1369,7 +1369,6 @@ h1,
 @media (min-width: 601px) {
   .stat-meter {
     width: 6rem;
-    height: 6px;
   }
 }
 
