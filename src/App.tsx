@@ -678,8 +678,10 @@ export default function App() {
     if (over && (a === document.body || a?.closest(".controls"))) restartBtn.current?.focus();
   }, [over]);
   const toggleMute = () => setMuted((m) => !m);
+  const [startBumped, setStartBumped] = useState(false);
   const cycleStart = () => {
     const next = nextStart(start);
+    setStartBumped(true);
     setStart(next);
     saveStart(next);
   };
@@ -858,7 +860,9 @@ export default function App() {
           <span className="mode-name">
             {speedName}<span className="mode-colon">: </span>
           </span>
-          <span className="mode-value">{start}</span>
+          <span className={`mode-value${startBumped ? " bump" : ""}`} key={start}>
+            {start}
+          </span>
         </button>
         {!pickable && (
           <span id="start-speed-why" className="sr-only">
