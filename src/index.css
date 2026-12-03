@@ -1491,3 +1491,21 @@ h1,
     transition: width 150ms linear, height 150ms linear;
   }
 }
+
+/* Short desktop window (cell about 27 px): the start panel is taller than its 6 rows, so a 2x2 legend and tighter rows keep it 8 px below the snake (#772). 800 px high windows are unchanged. */
+@media (min-width: 601px) and (max-height: 740px) {
+  .board-overlay-under.board-overlay-bottom {
+    padding-bottom: 0.25rem;
+  }
+
+  .board-overlay.board-overlay-under .overlay-panel {
+    gap: 0.05rem;
+    padding-block: 0.25rem;
+    line-height: 1.1;
+  }
+
+  .legend {
+    grid-template-columns: auto auto auto auto;
+    column-gap: 0.5rem;
+  }
+}
