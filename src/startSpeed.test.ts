@@ -1,6 +1,6 @@
 import { afterEach, expect, test, vi } from 'vitest'
 import { tickMs } from './game.ts'
-import { KEY, levelOf, loadStart, nextStart, paced, parseStart, speedFill, saveStart } from './startSpeed.ts'
+import { KEY, levelOf, loadStart, nextStart, paced, meterFill, parseStart, speedFill, saveStart } from './startSpeed.ts'
 
 afterEach(() => {
   vi.restoreAllMocks()
@@ -58,4 +58,16 @@ test('speedFill is mostly empty at level 1, grows with the level and is full at 
   expect(first).toBeLessThan(0.2)
   expect(second).toBeGreaterThan(first)
   expect(max).toBe(1)
+})
+
+test('meterFill shows a slow start as half of the first segment and keeps the other starts', () => {
+  // given
+  const full = speedFill(1)
+
+  // when / then
+  expect(meterFill(0, 'slow')).toBeCloseTo(full / 2)
+  expect(meterFill(5, 'slow')).toBeCloseTo(full)
+  expect(meterFill(0, 'normal')).toBeCloseTo(full)
+  expect(meterFill(0, 'fast')).toBe(speedFill(levelOf(0, 'fast')))
+  expect(meterFill(40, 'slow')).toBe(speedFill(levelOf(40, 'slow')))
 })
