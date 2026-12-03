@@ -1147,13 +1147,13 @@ h1,
   .legend {
     display: grid;
     grid-template-columns: auto auto;
-    justify-content: start; /* an overflowing grid stays anchored at the panel padding, not centred past it */
+    justify-content: start;
     column-gap: 0.5rem;
-    font-size: 0.85rem; /* the legend must fit the panel capped by the food side (#750) */
-    white-space: nowrap; /* no max-width: a percentage cap made the panel size itself too narrow */
+    font-size: 0.85rem;
+    /* No nowrap (#764): the panel is capped by the food side, so a label wraps inside the panel instead of hanging out of it. */
   }
 
-  /* The nowrap legend overflows a shrink-to-fit panel: grow the panel to it, capped by max-width. */
+  /* The panel grows to the legend, capped by max-width; the legend wraps within the cap. */
   .board-overlay-light .overlay-panel {
     width: max-content;
   }
