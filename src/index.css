@@ -436,7 +436,7 @@ button:disabled kbd {
 }
 
 .board-overlay:not(.board-overlay-under) .overlay-score::after {
-  font-size: 2rem;
+  font-size: 1.5rem;
 }
 
 /* Phone: the narrow panel keeps "Final score: N" on one line; still bigger than the 1.2rem lines. */
