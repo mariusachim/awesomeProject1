@@ -49,7 +49,7 @@ test('the body shade keeps the base next to the head and fades to the floor at t
 
   // then
   expect(first).toBe(base)
-  expect(last).toBe('rgb(22, 111, 22)')
+  expect(last).toBe('rgb(29, 145, 29)')
   expect(bodyShade(base, 3, 6)).not.toBe(first)
   expect(bodyShade(base, 9, 6)).toBe(last)
 })
@@ -75,4 +75,20 @@ test('loads green and does not throw when the storage is blocked', () => {
   // when / then
   expect(loadSkin()).toBe('green')
   expect(() => saveSkin('blue')).not.toThrow()
+})
+
+const lum = (rgb: number[]) => {
+  const [r, g, b] = rgb.map((v) => { const c = v / 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4 })
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b
+}
+
+test.each(Object.keys(SKINS) as Skin[])('the darkest %s snake cell keeps 3:1 on the lighter board cell', (skin) => {
+  // given
+  const board = lum([44, 44, 44])
+
+  // when
+  const tail = bodyShade(SKINS[skin].body, 9, 10).match(/\d+/g)!.map(Number)
+
+  // then
+  expect((lum(tail) + 0.05) / (board + 0.05)).toBeGreaterThanOrEqual(3)
 })
