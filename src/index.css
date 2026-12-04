@@ -56,7 +56,7 @@ button:disabled {
 
 @media (prefers-reduced-motion: no-preference) {
   .pause {
-    transition: background-color 150ms ease-out, border-color 150ms ease-out;
+    transition: background-color 150ms ease-out, border-color 150ms ease-out, outline-width 150ms ease-out, outline-offset 150ms ease-out;
   }
 }
 
@@ -846,6 +846,12 @@ button:disabled kbd {
 button:focus-visible {
   outline: 3px solid #7ee08a;
   outline-offset: 2px;
+}
+
+/* While the snake runs the Pause button is not the next action, so its ring steps back (#780). */
+.pause:not(.primary):focus-visible {
+  outline-width: 2px;
+  outline-offset: 1px;
 }
 
 .stats {
