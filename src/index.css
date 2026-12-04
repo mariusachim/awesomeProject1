@@ -1193,7 +1193,7 @@ h1,
     grid-template-columns: auto auto;
     justify-content: start;
     column-gap: 0.5rem;
-    font-size: 0.85rem;
+    font-size: 0.875rem;
     /* No nowrap (#764): the panel is capped by the food side, so a label wraps inside the panel instead of hanging out of it. */
   }
 
@@ -1208,8 +1208,8 @@ h1,
   }
 
   .legend-swatch {
-    width: 0.85rem;
-    height: 0.85rem;
+    width: 0.875rem;
+    height: 0.875rem;
     margin-right: 0.15rem;
   }
 
