@@ -15,7 +15,7 @@ test('Pause, Walls and Mute show their keys, announced once through aria-keyshor
   // then
   const keys = [
     ['Pause', 'P'],
-    ['Walls: solid', 'B'],
+    ['Walls: on', 'B'],
     ['Mute', 'M'],
   ]
   for (const [name, key] of keys) {

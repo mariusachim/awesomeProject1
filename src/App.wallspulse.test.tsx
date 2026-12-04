@@ -34,7 +34,7 @@ test('tapping the Walls button pulses the board', () => {
   render(<App />)
 
   // when
-  fireEvent.click(screen.getByRole('button', { name: 'Walls: solid' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Walls: on' }))
 
   // then
   expect(pulsing()).toBe(true)
@@ -60,6 +60,6 @@ test('reduced motion switches the mode without a pulse', () => {
   fireEvent.keyDown(window, { key: 'b' })
 
   // then
-  expect(screen.getByRole('button', { name: 'Walls: wrap' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Walls: off' })).toBeTruthy()
   expect(pulsing()).toBe(false)
 })

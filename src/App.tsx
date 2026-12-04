@@ -817,12 +817,12 @@ export default function App() {
           onClick={toggleWalls}
           onKeyDown={ownKeys(toggleWalls)}
           aria-keyshortcuts="B"
-          aria-label={`Walls: ${game.wrap ? "wrap" : "solid"}`}
+          aria-label={`Walls: ${game.wrap ? "off" : "on"}`}
         >
           <span className="mode-name">
             Walls<span className="mode-colon">: </span>
           </span>
-          <span className="mode-value">{game.wrap ? "wrap" : "solid"}</span>
+          <span className="mode-value">{game.wrap ? "off" : "on"}</span>
           <kbd aria-hidden="true">B</kbd>
         </button>
         <button
