@@ -261,11 +261,6 @@ button:disabled kbd {
   }
 }
 
-.messages {
-  margin-top: 12px;
-  min-height: 44px;
-}
-
 .board {
   border: 2px solid #8a8;
   border-radius: 4px;
