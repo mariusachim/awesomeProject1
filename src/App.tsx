@@ -805,8 +805,15 @@ export default function App() {
           aria-describedby={ready ? "pause-why" : undefined}
           title={ready ? PAUSE_WHY : undefined}
         >
-          {over ? "Restart" : paused ? "Resume" : "Pause"}
-          <kbd aria-hidden="true">{over ? "R" : "P"}</kbd>
+          <span>
+            {over ? "Restart" : paused ? "Resume" : "Pause"}
+            <kbd aria-hidden="true">{over ? "R" : "P"}</kbd>
+          </span>
+          {ready && (
+            <span className="pause-after" aria-hidden="true">
+              after start
+            </span>
+          )}
         </button>
         {ready && (
           <span id="pause-why" className="sr-only">

@@ -21,3 +21,17 @@ test('the disabled Pause button says why, until the first key', () => {
   expect(pause().getAttribute('aria-describedby')).toBeNull()
   expect(pause().title).toBe('')
 })
+
+test('the start screen shows "after start" under Pause, and the first key removes it', () => {
+  // given
+  render(<App />)
+
+  // when / then
+  expect(pause().textContent).toContain('after start')
+
+  // when
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+
+  // then
+  expect(pause().textContent).not.toContain('after start')
+})
