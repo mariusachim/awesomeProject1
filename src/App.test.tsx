@@ -599,7 +599,7 @@ test('the default mode is solid and a wall ends the game', () => {
   tick(8)
 
   // then
-  expect(modeButton('solid')).toBeTruthy()
+  expect(modeButton('on')).toBeTruthy()
   expect(screen.getByText('Game over')).toBeTruthy()
 })
 
@@ -609,10 +609,10 @@ test('the mode button switches to wrap, starts a new game and wraps at the wall'
   tick(3)
 
   // when
-  fireEvent.click(modeButton('solid'))
+  fireEvent.click(modeButton('on'))
 
   // then
-  expect(modeButton('wrap')).toBeTruthy()
+  expect(modeButton('off')).toBeTruthy()
   expect(screen.getByText('Score: 0')).toBeTruthy()
   expect(head()).toBe('7,7')
 
@@ -628,13 +628,13 @@ test('the mode button switches to wrap, starts a new game and wraps at the wall'
 test('the mode button switches back to solid', () => {
   // given
   render(<App />)
-  fireEvent.click(modeButton('solid'))
+  fireEvent.click(modeButton('on'))
 
   // when
-  fireEvent.click(modeButton('wrap'))
+  fireEvent.click(modeButton('off'))
 
   // then
-  expect(modeButton('solid')).toBeTruthy()
+  expect(modeButton('on')).toBeTruthy()
 })
 
 test('Space and Enter on the focused mode button toggle the mode once without pausing', () => {
@@ -642,18 +642,18 @@ test('Space and Enter on the focused mode button toggle the mode once without pa
   render(<App />)
 
   // when
-  pressSpaceOn(modeButton('solid'))
+  pressSpaceOn(modeButton('on'))
 
   // then
-  expect(modeButton('wrap')).toBeTruthy()
+  expect(modeButton('off')).toBeTruthy()
   expect(screen.queryByText('Paused')).toBeNull()
 
   // when
-  fireEvent.keyDown(modeButton('wrap'), { key: 'Enter' })
-  fireEvent.click(modeButton('wrap'))
+  fireEvent.keyDown(modeButton('off'), { key: 'Enter' })
+  fireEvent.click(modeButton('off'))
 
   // then
-  expect(modeButton('solid')).toBeTruthy()
+  expect(modeButton('on')).toBeTruthy()
 })
 
 test('restart keeps the chosen mode', () => {
@@ -661,7 +661,7 @@ test('restart keeps the chosen mode', () => {
   const rand = vi.spyOn(Math, 'random')
   render(<App />)
   rand.mockReturnValueOnce(49.5 / 105)
-  fireEvent.click(modeButton('solid'))
+  fireEvent.click(modeButton('on'))
   startKey()
   rand.mockReturnValueOnce(110.5 / 221)
   tick(2)
@@ -676,7 +676,7 @@ test('restart keeps the chosen mode', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Restart' }))
 
   // then
-  expect(modeButton('wrap')).toBeTruthy()
+  expect(modeButton('off')).toBeTruthy()
 })
 
 test('a new page shows the board and a start message, and the snake waits', () => {
@@ -743,7 +743,7 @@ test('changing the walls mode puts the new game in the ready state', () => {
   tick()
 
   // when
-  fireEvent.click(modeButton('solid'))
+  fireEvent.click(modeButton('on'))
   tick(3)
 
   // then

@@ -19,20 +19,20 @@ test('a first visit starts with solid walls', () => {
   render(<App />)
 
   // then
-  expect(walls('solid')).toBeTruthy()
+  expect(walls('on')).toBeTruthy()
 })
 
 test('switching to wrap is remembered on the next visit, waiting for the first key', () => {
   // given
   const first = render(<App />)
-  fireEvent.click(walls('solid'))
+  fireEvent.click(walls('on'))
   first.unmount()
 
   // when
   render(<App />)
 
   // then
-  expect(walls('wrap')).toBeTruthy()
+  expect(walls('off')).toBeTruthy()
   expect(screen.getByText('Press an arrow key or WASD to start')).toBeTruthy()
 })
 
@@ -40,14 +40,14 @@ test('switching back to solid is remembered', () => {
   // given
   localStorage.setItem(KEY, 'wrap')
   const first = render(<App />)
-  fireEvent.click(walls('wrap'))
+  fireEvent.click(walls('off'))
   first.unmount()
 
   // when
   render(<App />)
 
   // then
-  expect(walls('solid')).toBeTruthy()
+  expect(walls('on')).toBeTruthy()
 })
 
 test('a damaged saved value starts with solid walls', () => {
@@ -58,7 +58,7 @@ test('a damaged saved value starts with solid walls', () => {
   render(<App />)
 
   // then
-  expect(walls('solid')).toBeTruthy()
+  expect(walls('on')).toBeTruthy()
 })
 
 test('blocked storage does not stop the switch', () => {
@@ -72,10 +72,10 @@ test('blocked storage does not stop the switch', () => {
   render(<App />)
 
   // when
-  fireEvent.click(walls('solid'))
+  fireEvent.click(walls('on'))
 
   // then
-  expect(walls('wrap')).toBeTruthy()
+  expect(walls('off')).toBeTruthy()
 })
 
 const SOLID = 'Walls: the edge ends the run'
@@ -97,7 +97,7 @@ test('toggling the walls changes the line on the start screen', () => {
   render(<App />)
 
   // when
-  fireEvent.click(walls('solid'))
+  fireEvent.click(walls('on'))
 
   // then
   expect(overlayTexts()).toContain(WRAP)
@@ -112,11 +112,11 @@ test('the board border class follows the walls mode, also when the game is over'
   expect(board.classList.contains('board-wrap')).toBe(false)
 
   // when
-  fireEvent.click(walls('solid'))
+  fireEvent.click(walls('on'))
 
   // then
   expect(board.classList.contains('board-wrap')).toBe(true)
-  fireEvent.click(walls('wrap'))
+  fireEvent.click(walls('off'))
   expect(board.classList.contains('board-wrap')).toBe(false)
 })
 
@@ -140,7 +140,7 @@ test('the B key switches the walls mode and waits for the first key', () => {
   fireEvent.keyDown(window, { key: 'b' })
 
   // then
-  expect(walls('wrap')).toBeTruthy()
+  expect(walls('off')).toBeTruthy()
   expect(screen.getByText('Press an arrow key or WASD to start')).toBeTruthy()
 })
 
@@ -152,7 +152,7 @@ test('Ctrl+B does not switch the walls mode', () => {
   fireEvent.keyDown(window, { key: 'b', ctrlKey: true })
 
   // then
-  expect(walls('solid')).toBeTruthy()
+  expect(walls('on')).toBeTruthy()
 })
 
 test('the keyboard start panel ends the Walls line with B changes, in both modes; the touch line has no key hint', () => {

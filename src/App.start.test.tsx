@@ -89,10 +89,10 @@ test('Walls and Speed keep their full text and put the value in its own element'
   // given
   render(<App />)
   // when
-  const walls = screen.getByRole('button', { name: 'Walls: solid' })
+  const walls = screen.getByRole('button', { name: 'Walls: on' })
   // then
-  expect(walls.textContent).toContain('Walls: solid')
-  expect(walls.querySelector('.mode-value')?.textContent).toBe('solid')
+  expect(walls.textContent).toContain('Walls: on')
+  expect(walls.querySelector('.mode-value')?.textContent).toBe('on')
   expect(screen.getByRole('button', { name: 'Start speed: normal' }).querySelector('.mode-value')?.textContent).toBe('normal')
 })
 

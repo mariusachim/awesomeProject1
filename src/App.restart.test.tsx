@@ -55,5 +55,5 @@ test('game over moves focus from Walls to Restart, so Space restarts and keeps t
   expect(document.activeElement).toBe(restart)
   fireEvent.keyDown(restart, { key: ' ' })
   expect(head()).toBe('7,7')
-  expect(screen.getByRole('button', { name: 'Walls: solid' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Walls: on' })).toBeTruthy()
 })
