@@ -823,6 +823,7 @@ export default function App() {
             Walls<span className="mode-colon">: </span>
           </span>
           <span className="mode-value">{game.wrap ? "off" : "on"}</span>
+          <span className={`edge-mark${game.wrap ? " edge-dashed" : ""}`} aria-hidden="true" />
           <kbd aria-hidden="true">B</kbd>
         </button>
         <button

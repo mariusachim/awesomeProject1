@@ -65,6 +65,20 @@ button:disabled {
   min-width: 11rem;
 }
 
+/* Repeats the board border (#207): solid for walls on, dashed for off. Fixed size, so no button moves. */
+.edge-mark {
+  display: inline-block;
+  width: 16px;
+  height: 0;
+  margin-left: 6px;
+  vertical-align: middle;
+  border-top: 2px solid currentColor;
+}
+
+.edge-mark.edge-dashed {
+  border-top-style: dashed;
+}
+
 .mute {
   min-width: 8rem;
 }
@@ -218,6 +232,12 @@ button:disabled kbd {
 
   .mode-colon {
     display: none;
+  }
+
+  /* The edge mark stays on the value's line, so the button keeps its height. */
+  .walls .mode-value {
+    display: inline-block;
+    vertical-align: middle;
   }
 
   .help,
