@@ -159,8 +159,8 @@ const LEGEND: [CSSProperties, string, string][] = [
   [GOLDEN_LOOK, "worth x3 points", ""],
 ];
 
-const legend = (
-  <ul className="legend" data-testid="food-legend">
+const legend = (cls = "") => (
+  <ul className={`legend ${cls}`.trim()} data-testid="food-legend">
     {LEGEND.map(([look, text, more]) => (
       <li key={text}>
         <span className={`legend-swatch${look === GOLDEN_LOOK ? " golden-glow" : ""}`} style={look} aria-hidden="true" />
@@ -1098,7 +1098,7 @@ export default function App() {
                     className="overlay-line overlay-hint hint-touch"
                     data-text={wallsHint(game.wrap)}
                   />
-                  {legend}
+                  {legend()}
                 </>
               )}
               {over && (
@@ -1157,7 +1157,7 @@ export default function App() {
                     className="overlay-line overlay-hint overlay-resume hint-touch"
                     data-text="Tap Resume"
                   />
-                  {legend}
+                  {legend("legend-paused")}
                   {highScore > 0 && (
                     <span
                       className="overlay-line overlay-hint overlay-quiet hint-keys"

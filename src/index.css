@@ -1202,6 +1202,11 @@ h1,
     width: max-content;
   }
 
+  /* Paused: the panel is capped to about 190 px, so one column keeps every label on one line (#790). */
+  .legend-paused {
+    grid-template-columns: auto;
+  }
+
   .legend-swatch {
     width: 0.85rem;
     height: 0.85rem;
