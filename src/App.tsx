@@ -756,6 +756,7 @@ export default function App() {
           value={game.score}
           spoken={`Score: ${game.score}`}
           big
+          keep
           gain={game.gain}
           beats={record > 0 && game.score > record}
         />
