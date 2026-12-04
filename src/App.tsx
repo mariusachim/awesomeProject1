@@ -1091,10 +1091,6 @@ export default function App() {
                     className="overlay-line overlay-hint hint-touch"
                     data-text={wallsHint(game.wrap)}
                   />
-                  <span
-                    className="overlay-line overlay-hint"
-                    data-text={`Start speed: ${start}`}
-                  />
                   {legend}
                 </>
               )}

@@ -60,17 +60,18 @@ test('fast shows a higher speed level once the game runs, and the button is disa
   expect((screen.getByRole('button', { name: 'Started at: fast' }) as HTMLButtonElement).disabled).toBe(true)
 })
 
-test('the overlay line follows the button', () => {
+test('the start panel shows no Start speed line, whatever the button says', () => {
   // given
   render(<App />)
   const line = () => Array.from(screen.getByTestId('board-overlay').querySelectorAll('[data-text]')).map((e) => e.getAttribute('data-text'))
-  expect(line()).toContain('Start speed: normal')
+  expect(line().some((t) => t?.startsWith('Start speed'))).toBe(false)
 
   // when
   fireEvent.click(btn('normal'))
 
   // then
-  expect(line()).toContain('Start speed: fast')
+  expect(line().some((t) => t?.startsWith('Start speed'))).toBe(false)
+  expect(btn('fast')).toBeTruthy()
 })
 
 test('the button label reads Start speed over the value, and its name stays Start speed: normal', () => {
