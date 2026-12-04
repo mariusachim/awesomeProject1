@@ -16,3 +16,10 @@ test('the phone legend text and swatches are 14 px, the page minimum (#792)', ()
   expect(phone).toMatch(/font-size: 0\.875rem/)
   expect(phone).toMatch(/width: 0\.875rem;\s*height: 0\.875rem/)
 })
+
+test('the phone game over heading stays on one line and the panel widens to fit it (#794)', () => {
+  // given
+  const phone = css.match(/@media \(max-width: 600px\) \{[\s\S]*?\.board-overlay:not\(\.board-overlay-under\) \.overlay-panel\[data-heading\]::before \{[^}]*\}/)?.[0]
+  // when / then
+  expect(phone).toContain('white-space: nowrap')
+})

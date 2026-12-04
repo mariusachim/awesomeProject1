@@ -474,6 +474,15 @@ button:disabled kbd {
     padding-block: 0.6rem;
     line-height: 1.2;
   }
+
+  /* One line for "Game over": a shorter panel; it widens to fit, up to the board. */
+  .board-overlay:not(.board-overlay-under) .overlay-panel[data-heading]::before {
+    white-space: nowrap;
+  }
+
+  .board-overlay:not(.board-overlay-under) .overlay-panel[data-heading] {
+    width: max-content;
+  }
 }
 
 /* Desktop only: room around the game over lines. Phones keep the tight panel so the food stays visible. */
