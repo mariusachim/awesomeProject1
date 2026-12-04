@@ -813,17 +813,17 @@ test('Space and Enter on the focused Mute button toggle the sound once after gam
   tick(10)
 
   // when
-  pressSpaceOn(screen.getByRole('button', { name: 'Mute' }))
+  pressSpaceOn(screen.getByRole('button', { name: 'Sound: on' }))
 
   // then
-  expect(screen.getByRole('button', { name: 'Unmute' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Sound: off' })).toBeTruthy()
 
   // when
-  const enter = fireEvent.keyDown(screen.getByRole('button', { name: 'Unmute' }), { key: 'Enter' })
-  if (enter) fireEvent.click(screen.getByRole('button', { name: 'Unmute' }))
+  const enter = fireEvent.keyDown(screen.getByRole('button', { name: 'Sound: off' }), { key: 'Enter' })
+  if (enter) fireEvent.click(screen.getByRole('button', { name: 'Sound: off' }))
 
   // then
-  expect(screen.getByRole('button', { name: 'Mute' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Sound: on' })).toBeTruthy()
   expect(screen.getByText('Game over')).toBeTruthy()
 })
 
@@ -832,11 +832,11 @@ test('Space on the focused Mute button does not pause a running game', () => {
   render(<App />)
 
   // when
-  pressSpaceOn(screen.getByRole('button', { name: 'Mute' }))
+  pressSpaceOn(screen.getByRole('button', { name: 'Sound: on' }))
 
   // then
   expect(screen.queryByText('Paused')).toBeNull()
-  expect(screen.getByRole('button', { name: 'Unmute' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Sound: off' })).toBeTruthy()
 })
 
 test('the speed level shows before the first key and follows the score', () => {

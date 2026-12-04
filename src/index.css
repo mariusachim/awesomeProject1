@@ -80,7 +80,7 @@ button:disabled {
 }
 
 .mute {
-  min-width: 8rem;
+  min-width: 9rem;
 }
 
 .start-speed {
@@ -212,6 +212,10 @@ button:disabled kbd {
   .mode-name,
   .mode-value {
     display: block;
+  }
+
+  .mode-text {
+    text-align: left;
   }
 
   .mode-name {

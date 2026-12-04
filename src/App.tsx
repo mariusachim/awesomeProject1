@@ -831,6 +831,7 @@ export default function App() {
           onClick={toggleMute}
           onKeyDown={ownKeys(toggleMute)}
           aria-keyshortcuts="M"
+          aria-label={`Sound: ${muted ? "off" : "on"}`}
         >
           <svg
             className="sound-icon"
@@ -846,7 +847,12 @@ export default function App() {
               fill="none"
             />
           </svg>
-          {muted ? "Unmute" : "Mute"}
+          <span className="mode-text">
+            <span className="mode-name">
+              Sound<span className="mode-colon">: </span>
+            </span>
+            <span className="mode-value">{muted ? "off" : "on"}</span>
+          </span>
           <kbd aria-hidden="true">M</kbd>
         </button>
         <button

@@ -26,7 +26,7 @@ test('Resume has the accent while paused and loses it on resume', () => {
   // then
   expect(accent(/resume/i)).toBe(true)
   expect(accent(/walls|solid|wrap/i)).toBe(false)
-  expect(accent(/mute/i)).toBe(false)
+  expect(accent(/sound/i)).toBe(false)
 
   // when
   fireEvent.keyDown(window, { key: 'p' })
