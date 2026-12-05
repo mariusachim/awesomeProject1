@@ -23,3 +23,10 @@ test('the phone game over heading stays on one line and the panel widens to fit 
   // when / then
   expect(phone).toContain('white-space: nowrap')
 })
+
+test('the "/ 13" speed text stays on one line (#813)', () => {
+  // given
+  const rule = css.match(/\n\.stat-max \{[^}]*\}/)?.[0]
+  // when / then
+  expect(rule).toContain('white-space: nowrap')
+})
