@@ -1409,6 +1409,7 @@ h1,
   right: 0;
   font-size: 14px;
   color: #b0b0b0;
+  white-space: nowrap;
 }
 
 @media (min-width: 601px) {
