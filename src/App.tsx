@@ -287,7 +287,7 @@ function Stat({
       </span>
       {fill !== undefined && value !== "MAX" && (
         <span aria-hidden="true" className="stat-max">
-          MAX
+          / {TOP_LEVEL}
         </span>
       )}
       {fill !== undefined && (
