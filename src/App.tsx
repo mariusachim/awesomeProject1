@@ -173,6 +173,8 @@ const legend = (cls = "") => (
   </ul>
 )
 
+const upFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+
 // A sibling of the pickup, because its clip-path would cut the number.
 const count = (
   testId: string,
@@ -1111,7 +1113,7 @@ export default function App() {
               )}
               {over && (
                 <>
-                  <span className="overlay-line overlay-cause" data-text={crashReason(game)} />
+                  <span className="overlay-line overlay-cause" data-text={upFirst(crashReason(game))} />
                   <span
                     className="overlay-line overlay-score"
                     data-text={`Final score: ${game.score}`}
