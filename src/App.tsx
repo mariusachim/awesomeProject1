@@ -1202,7 +1202,7 @@ export default function App() {
               {swatch} changes the snake colour
             </span>
             <span className="hint-idea hint-narrow-keys">
-              <kbd>P</kbd> pauses · <kbd>B</kbd> walls · <kbd>M</kbd> mute
+              <kbd>P</kbd> pauses · <kbd>R</kbd> restarts · <kbd>B</kbd> walls · <kbd>M</kbd> mute
             </span>
           </span>
         )}
