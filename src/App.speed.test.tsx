@@ -105,3 +105,16 @@ test('the speed meter carries one tick per level step', () => {
   // when / then
   expect((meter() as HTMLElement).style.getPropertyValue('--levels')).toBe(String(TOP_LEVEL))
 })
+
+test('the speed meter names its end with a MAX label that screen readers skip', () => {
+  // given
+  render(<App />)
+
+  // when
+  const label = meter().parentElement!.querySelector('.stat-max')
+
+  // then
+  expect(label?.textContent).toBe('MAX')
+  expect(label?.getAttribute('aria-hidden')).toBe('true')
+  expect(screen.getByText('Speed 1').textContent).not.toContain('MAX')
+})

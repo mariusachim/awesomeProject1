@@ -1402,6 +1402,22 @@ h1,
   background: #6b6b6b;
 }
 
+/* On the value row, at the right end of the meter; out of the grid flow, so no stat moves. 14px #b0b0b0 like the labels (#809). */
+.stat-max {
+  position: absolute;
+  bottom: 0.2em;
+  right: 0;
+  font-size: 14px;
+  color: #b0b0b0;
+}
+
+@media (min-width: 601px) {
+  .stat-max {
+    right: auto;
+    left: calc(6rem - 2.6em);
+  }
+}
+
 .stat-meter > span {
   display: block;
   height: 100%;

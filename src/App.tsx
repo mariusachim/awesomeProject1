@@ -285,6 +285,11 @@ function Stat({
       >
         {value}
       </span>
+      {fill !== undefined && value !== "MAX" && (
+        <span aria-hidden="true" className="stat-max">
+          MAX
+        </span>
+      )}
       {fill !== undefined && (
         <span aria-hidden="true" className="stat-meter" style={{ "--levels": TOP_LEVEL } as CSSProperties}>
           <span style={{ width: `${fill * 100}%`, background: accent }} />
