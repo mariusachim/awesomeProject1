@@ -1468,6 +1468,12 @@ h1,
   margin-left: 8px;
 }
 
+/* Desktop only: a second footer row names the two keys the buttons do not show. */
+.hint-desktop-keys {
+  display: block;
+  white-space: nowrap;
+}
+
 /* The buttons lose their key badges at 420 px, so the footer names P, B and M there. */
 .hint-idea.hint-narrow-keys {
   display: none;
@@ -1485,6 +1491,10 @@ h1,
 }
 
 @media (max-width: 420px) {
+  .hint-desktop-keys {
+    display: none;
+  }
+
   .hint-idea {
     display: block;
     line-height: 1.6;

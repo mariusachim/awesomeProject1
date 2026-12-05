@@ -53,3 +53,14 @@ test('the footer names the P, R, B and M keys on two short lines for a narrow wi
   expect(lines.flatMap((l) => [...l.querySelectorAll('kbd')].map((k) => k.textContent))).toEqual(['P', 'Esc', 'R', 'B', 'M'])
   expect(lines.every((l) => l.closest('[aria-hidden="true"]') !== null)).toBe(true)
 })
+
+test('the footer names Esc and R on a desktop row of its own, hidden from screen readers', () => {
+  // when
+  const { container } = render(<App />)
+
+  // then
+  const row = container.querySelector('.help .hint-desktop-keys')
+  expect(row?.textContent).toBe('Esc also pauses · R restarts')
+  expect([...(row?.querySelectorAll('kbd') ?? [])].map((k) => k.textContent)).toEqual(['Esc', 'R'])
+  expect(row?.closest('[aria-hidden="true"]')).not.toBeNull()
+})
