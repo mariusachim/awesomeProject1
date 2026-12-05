@@ -1201,6 +1201,9 @@ export default function App() {
               <kbd>C</kbd>
               {swatch} changes the snake colour
             </span>
+            <span className="hint-desktop-keys">
+              <kbd>Esc</kbd> also pauses · <kbd>R</kbd> restarts
+            </span>
             <span className="hint-idea hint-narrow-keys">
               <kbd>P</kbd> or <kbd>Esc</kbd> pauses · <kbd>R</kbd> restarts
             </span>
