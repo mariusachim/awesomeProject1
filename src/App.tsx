@@ -629,6 +629,18 @@ export default function App() {
     return () => window.removeEventListener("keydown", onReset);
   }, [game.status, game.score]);
 
+  // Esc pauses but never resumes; while paused it nudges the resume line. The key remounts the line to replay the CSS pulse.
+  const [nudge, setNudge] = useState(0);
+  useEffect(() => {
+    if (!paused) return;
+    const onEsc = (e: KeyboardEvent) => e.key === "Escape" && setNudge((n) => n + 1);
+    window.addEventListener("keydown", onEsc);
+    return () => {
+      window.removeEventListener("keydown", onEsc);
+      setNudge(0);
+    };
+  }, [paused]);
+
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => setGame((g) => onKeyPress(g, e.key));
     // Space is the pause key, so it must not also click a focused button.
@@ -1165,7 +1177,8 @@ export default function App() {
               {(paused || (leaving && fading === "paused")) && (
                 <>
                   <span
-                    className="overlay-line overlay-hint overlay-resume hint-keys"
+                    key={nudge}
+                    className={`overlay-line overlay-hint overlay-resume hint-keys${nudge ? " resume-nudge" : ""}`}
                     data-text="Press Space or P to resume"
                   />
                   <span

@@ -1592,3 +1592,17 @@ h1,
   font-size: 0.875rem;
   line-height: 1;
 }
+
+/* Esc while paused: one 300 ms bump on the resume line. Reduced motion keeps it still. */
+@media (prefers-reduced-motion: no-preference) {
+  .resume-nudge {
+    animation: resume-nudge 300ms ease-out;
+  }
+
+  @keyframes resume-nudge {
+    40% {
+      transform: scale(1.12);
+      filter: brightness(1.6);
+    }
+  }
+}
