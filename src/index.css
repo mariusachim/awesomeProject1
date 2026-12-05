@@ -1551,6 +1551,6 @@ h1,
 /* Start screen: the reason Pause is greyed, one dim line under the label. min-height 44px keeps the row height. */
 .pause-after {
   display: block;
-  font-size: 0.7rem;
-  line-height: 1.1;
+  font-size: 0.875rem;
+  line-height: 1;
 }
