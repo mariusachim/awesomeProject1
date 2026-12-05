@@ -43,13 +43,13 @@ test('after game over the Restart button shows the R key, named Restart', () => 
   expect(restart.getAttribute('aria-keyshortcuts')).toBe('R')
 })
 
-test('the footer names the P, R, B and M keys for a narrow window, hidden from screen readers', () => {
+test('the footer names the P, R, B and M keys on two short lines for a narrow window, hidden from screen readers', () => {
   // when
   const { container } = render(<App />)
 
   // then
-  const line = container.querySelector('.help .hint-narrow-keys')
-  expect(line?.textContent).toBe('P or Esc pauses · R restarts · B walls · M mute')
-  expect([...line!.querySelectorAll('kbd')].map((k) => k.textContent)).toEqual(['P', 'Esc', 'R', 'B', 'M'])
-  expect(line?.closest('[aria-hidden="true"]')).not.toBeNull()
+  const lines = [...container.querySelectorAll('.help .hint-narrow-keys')]
+  expect(lines.map((l) => l.textContent)).toEqual(['P or Esc pauses · R restarts', 'B walls · M mute'])
+  expect(lines.flatMap((l) => [...l.querySelectorAll('kbd')].map((k) => k.textContent))).toEqual(['P', 'Esc', 'R', 'B', 'M'])
+  expect(lines.every((l) => l.closest('[aria-hidden="true"]') !== null)).toBe(true)
 })
