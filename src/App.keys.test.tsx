@@ -49,7 +49,7 @@ test('the footer names the P, R, B and M keys for a narrow window, hidden from s
 
   // then
   const line = container.querySelector('.help .hint-narrow-keys')
-  expect(line?.textContent).toBe('P pauses · R restarts · B walls · M mute')
-  expect([...line!.querySelectorAll('kbd')].map((k) => k.textContent)).toEqual(['P', 'R', 'B', 'M'])
+  expect(line?.textContent).toBe('P or Esc pauses · R restarts · B walls · M mute')
+  expect([...line!.querySelectorAll('kbd')].map((k) => k.textContent)).toEqual(['P', 'Esc', 'R', 'B', 'M'])
   expect(line?.closest('[aria-hidden="true"]')).not.toBeNull()
 })
