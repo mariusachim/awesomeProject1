@@ -1229,7 +1229,7 @@ export default function App() {
               {swatch} changes the snake colour
             </span>
             {over ? (
-              <span className="hint-idea">
+              <span className="hint-idea hint-restart-keys">
                 <kbd>Enter</kbd> or <kbd>R</kbd> restarts
               </span>
             ) : (
