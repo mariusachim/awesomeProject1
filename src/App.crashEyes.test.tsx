@@ -53,3 +53,23 @@ test('the board names the wall the snake hit, and drops it on restart', () => {
   // then
   expect(screen.getByTestId('board').dataset.hitWall).toBeUndefined()
 })
+
+test('a bright bar marks the hit edge, and goes on restart', () => {
+  // given
+  render(<App />)
+  key('ArrowUp')
+  expect(screen.queryByTestId('crash-bar')).toBeNull()
+
+  // when
+  act(() => vi.advanceTimersByTime(200 * 40))
+
+  // then
+  expect(screen.getByTestId('crash-bar').dataset.edge).toBe('up')
+  expect(screen.getByTestId('crash-bar').getAttribute('aria-hidden')).toBe('true')
+
+  // when
+  key('Enter')
+
+  // then
+  expect(screen.queryByTestId('crash-bar')).toBeNull()
+})
