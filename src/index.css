@@ -1208,6 +1208,9 @@ h1,
     grid-template-columns: auto auto;
     justify-content: start;
     column-gap: 0.5rem;
+    /* Start panel: air between the legend rows and above the legend (#825); the paused legend resets it below. */
+    row-gap: 0.4rem;
+    margin-top: 0.25rem;
     font-size: 0.875rem;
     /* No nowrap (#764): the panel is capped by the food side, so a label wraps inside the panel instead of hanging out of it. */
   }
@@ -1220,6 +1223,8 @@ h1,
   /* Paused: the panel is capped to about 190 px, so one column keeps every label on one line (#790). */
   .legend-paused {
     grid-template-columns: auto;
+    row-gap: 0.2rem;
+    margin-top: 0;
   }
 
   .legend-swatch {
