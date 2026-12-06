@@ -356,6 +356,20 @@ export default function App() {
       setFading(was);
   }
   const leaving = fading !== null && game.status === "running";
+  // Game over: the drawn final score eases up from 0 over 300 ms. Screen readers get the final text at once.
+  const [climb, setClimb] = useState(1);
+  const [counted, setCounted] = useState(false);
+  if (counted !== over) {
+    setCounted(over);
+    const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches !== false;
+    setClimb(over && !calm ? 0 : 1);
+  }
+  useEffect(() => {
+    if (!over || climb >= 1) return;
+    const id = setTimeout(() => setClimb((c) => Math.min(1, c + 0.125)), 30);
+    return () => clearTimeout(id);
+  }, [over, climb]);
+  const drawnScore = Math.round(game.score * (1 - (1 - climb) ** 2));
   useEffect(() => {
     if (!fading) return;
     const t = setTimeout(() => setFading(null), 150);
@@ -1133,7 +1147,7 @@ export default function App() {
                   <span className="overlay-line overlay-cause" data-text={upFirst(crashReason(game))} />
                   <span
                     className="overlay-line overlay-score"
-                    data-text={`Final score: ${game.score}`}
+                    data-text={`Final score: ${drawnScore}`}
                   />
                   {gap && (
                     <span className="overlay-line overlay-detail" data-text={gap} />

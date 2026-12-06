@@ -567,6 +567,7 @@ button:disabled kbd {
 .overlay-score::after {
   font-size: 2.4rem;
   font-weight: bold;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Game over: the record is gold (about 10:1 on the dark panel); the text stays, so colour is not the only signal. */
