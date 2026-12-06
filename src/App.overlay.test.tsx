@@ -143,7 +143,7 @@ test('pausing shows the resume hint for keyboard and touch on the board', () => 
   key('p')
 
   // then
-  expect(lines()).toEqual(['Press Space or P to resume', 'Tap Resume'])
+  expect(lines()).toEqual(['Press Space\u00a0or\u00a0P to resume', 'Tap Resume'])
   key('p')
   expect(overlay()).toBeNull()
 })
@@ -156,7 +156,7 @@ test('game over shows the final score and a restart hint on the board', () => {
   crash()
 
   // then
-  expect(lines()).toEqual(['You hit the wall', 'Final score: 0', 'Steer to the apple to score your first point.', 'Press Enter or R to restart', 'Tap Restart'])
+  expect(lines()).toEqual(['You hit the wall', 'Final score: 0', 'Steer to the apple to score your first point.', 'Press Enter\u00a0or\u00a0R to restart', 'Tap Restart'])
 })
 
 test('Paused explains the special foods, and the legend is gone while running', () => {

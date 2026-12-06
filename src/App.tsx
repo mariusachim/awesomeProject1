@@ -1174,7 +1174,7 @@ export default function App() {
                   {tip && !dropTip(game) && <span className="overlay-line overlay-detail" data-text={tip} />}
                   <span
                     className="overlay-line overlay-hint overlay-restart hint-keys"
-                    data-text="Press Enter or R to restart"
+                    data-text={"Press Enter\u00a0or\u00a0R to restart"}
                   />
                   <span
                     className="overlay-line overlay-hint overlay-restart hint-touch"
@@ -1193,7 +1193,7 @@ export default function App() {
                   <span
                     key={nudge}
                     className={`overlay-line overlay-hint overlay-resume hint-keys${nudge ? " resume-nudge" : ""}`}
-                    data-text="Press Space or P to resume"
+                    data-text={"Press Space\u00a0or\u00a0P to resume"}
                   />
                   <span
                     className="overlay-line overlay-hint overlay-resume hint-touch"
