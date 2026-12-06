@@ -3,10 +3,10 @@
   color-scheme: dark;
 }
 
-/* The cell grows with the window height, 24 to 32 px; 310px is the page around the 15 rows (32 px fits at 790). */
+/* The cell grows with the window height, 24 to 32 px; 332px is the page around the 15 rows (32 px fits at 812; the footer takes three lines, #837). */
 @media (min-width: 600px) {
   :root {
-    --cell: clamp(24px, calc((100dvh - 310px) / 15), 32px);
+    --cell: clamp(24px, calc((100dvh - 332px) / 15), 32px);
   }
 }
 
@@ -1476,13 +1476,10 @@ h1,
 }
 
 /* Each key idea stays whole. A narrow window puts the ideas on two lines. */
-/* The two groups plus this gap must stay within the board width (484 px at 1280x800, #754). */
+/* Each idea stands on its own line (#837), so no line can outgrow the board width (#754). */
 .hint-idea {
+  display: block;
   white-space: nowrap;
-}
-
-.hint-idea + .hint-idea {
-  margin-left: 8px;
 }
 
 /* Desktop only: a second footer row names the two keys the buttons do not show. */
