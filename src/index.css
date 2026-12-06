@@ -1491,6 +1491,11 @@ h1,
   white-space: nowrap;
 }
 
+/* Game over: the restart hint takes the row the desktop keys take while running, so the footer keeps its two-line shape (#835). */
+.hint-restart-keys {
+  display: block;
+}
+
 /* The buttons lose their key badges at 420 px, so the footer names P, B and M there. */
 .hint-idea.hint-narrow-keys {
   display: none;

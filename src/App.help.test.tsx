@@ -47,3 +47,17 @@ test('after game over the footer names only the restart keys', () => {
   expect(help(container).textContent).not.toMatch(/paus/i)
   expect(help(container).textContent).toContain('Enter or R restarts')
 })
+
+test('after game over the restart hint is on a row of its own, as the desktop keys are while running (#835)', () => {
+  // given
+  vi.useFakeTimers()
+  const { container } = render(<App />)
+
+  // when
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+  act(() => vi.advanceTimersByTime(200 * 30))
+
+  // then
+  vi.useRealTimers()
+  expect(help(container).querySelector('.hint-restart-keys')?.textContent).toContain('Enter or R restarts')
+})
