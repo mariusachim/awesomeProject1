@@ -1224,7 +1224,7 @@ h1,
   .legend-paused {
     grid-template-columns: auto;
     row-gap: 0.2rem;
-    margin-top: 0;
+    margin-top: 0.5rem;
   }
 
   .legend-swatch {
