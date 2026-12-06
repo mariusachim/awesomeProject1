@@ -1500,6 +1500,7 @@ h1,
 
 /* "or" and the dots sit between two spaces; a kbd margin after them would make that gap wider. */
 .hint-idea kbd + kbd,
+.hint-desktop-keys kbd,
 .hint-narrow-keys kbd {
   margin-left: 0;
 }
