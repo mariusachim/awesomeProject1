@@ -1455,6 +1455,11 @@ h1,
   .stat-meter {
     width: 6rem;
   }
+
+  /* The column holds the meter plus 16px of air, so "/ 13" ends clear of Length (#843). */
+  .stat:has(.stat-meter) {
+    min-width: calc(6rem + 16px);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
