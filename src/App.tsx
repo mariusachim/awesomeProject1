@@ -1228,9 +1228,17 @@ export default function App() {
               <kbd>C</kbd>
               {swatch} changes the snake colour
             </span>
-            {over ? (
+            {over || paused ? (
               <span className="hint-idea hint-restart-keys">
-                <kbd>Enter</kbd> or <kbd>R</kbd> restarts
+                {over ? (
+                  <>
+                    <kbd>Enter</kbd> or <kbd>R</kbd> restarts
+                  </>
+                ) : (
+                  <>
+                    <kbd>Space</kbd> or <kbd>P</kbd> resumes · <kbd>R</kbd> restarts
+                  </>
+                )}
               </span>
             ) : (
               <>
