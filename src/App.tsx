@@ -1100,6 +1100,18 @@ export default function App() {
             </span>
           </div>
         )}
+        {over && hitWall(game) && (
+          <span
+            aria-hidden="true"
+            data-testid="crash-bar"
+            data-edge={hitWall(game)}
+            className="crash-bar"
+            style={{
+              // 3 cells along the edge, centred on the head and kept inside the board.
+              "--at": Math.min(Math.max((hitWall(game) === "up" || hitWall(game) === "down" ? game.snake[0].x : game.snake[0].y) - 1, 0), SIZE - 3),
+            } as CSSProperties}
+          />
+        )}
         {(ready || paused || over || leaving) && (
           // The label is drawn by CSS from data-label, so the sr-only status below the board is the only spoken copy.
           <div

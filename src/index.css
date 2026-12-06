@@ -321,6 +321,32 @@ button:disabled kbd {
 .board[data-hit-wall="up"] { box-shadow: inset 0 4px 0 #e44; }
 .board[data-hit-wall="down"] { box-shadow: inset 0 -4px 0 #e44; }
 
+/* A bright bar on the hit edge, 3 cells wide at the head; it settles to a normal red after 600 ms. */
+.crash-bar {
+  position: absolute;
+  background: #ff6b6b;
+  pointer-events: none;
+}
+.crash-bar[data-edge="up"], .crash-bar[data-edge="down"] {
+  left: calc(var(--cell) * var(--at));
+  width: calc(var(--cell) * 3);
+  height: 4px;
+}
+.crash-bar[data-edge="left"], .crash-bar[data-edge="right"] {
+  top: calc(var(--cell) * var(--at));
+  height: calc(var(--cell) * 3);
+  width: 4px;
+}
+.crash-bar[data-edge="up"] { top: 0; }
+.crash-bar[data-edge="down"] { bottom: 0; }
+.crash-bar[data-edge="left"] { left: 0; }
+.crash-bar[data-edge="right"] { right: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .crash-bar { animation: crash-bar-in 600ms ease-out; }
+  @keyframes crash-bar-in { from { background: #fff; } to { background: #ff6b6b; } }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .board-over {
     animation: board-shake 250ms ease-out;
