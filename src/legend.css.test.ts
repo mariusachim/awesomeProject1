@@ -30,3 +30,11 @@ test('the "/ 13" speed text stays on one line (#813)', () => {
   // when / then
   expect(rule).toContain('white-space: nowrap')
 })
+
+test('the phone stats row draws a hairline between neighbouring columns, not on desktop (#831)', () => {
+  // given
+  const phone = css.match(/@media \(max-width: 600px\) \{\s*\.stats \{[\s\S]*?\n\}/)?.[0]
+  // when / then
+  expect(phone).toMatch(/\.stat \+ \.stat::before \{[^}]*width: 1px/)
+  expect(css.match(/\n\.stat \+ \.stat::before/)).toBeNull()
+})
