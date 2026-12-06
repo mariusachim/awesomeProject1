@@ -1,5 +1,5 @@
-import { fireEvent, render } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { act, fireEvent, render } from '@testing-library/react'
+import { expect, test, vi } from 'vitest'
 import App from './App.tsx'
 
 const help = (c: HTMLElement) => c.querySelector('.help') as HTMLElement
@@ -30,4 +30,20 @@ test('the footer is not quiet while the colour name shows', () => {
 
   // then
   expect(help(container).className).not.toContain('help-quiet')
+})
+
+test('after game over the footer names only the restart keys', () => {
+  // given
+  vi.useFakeTimers()
+  const { container } = render(<App />)
+  expect(help(container).textContent).toContain('Esc also pauses')
+
+  // when
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+  act(() => vi.advanceTimersByTime(200 * 30))
+
+  // then
+  vi.useRealTimers()
+  expect(help(container).textContent).not.toMatch(/paus/i)
+  expect(help(container).textContent).toContain('Enter or R restarts')
 })
