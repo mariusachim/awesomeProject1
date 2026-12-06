@@ -61,3 +61,16 @@ test('after game over the restart hint is on a row of its own, as the desktop ke
   vi.useRealTimers()
   expect(help(container).querySelector('.hint-restart-keys')?.textContent).toContain('Enter or R restarts')
 })
+
+test('while paused the footer names the resume keys, not pausing', () => {
+  // given
+  const { container } = render(<App />)
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+
+  // when
+  fireEvent.keyDown(window, { key: 'p' })
+
+  // then
+  expect(help(container).textContent).not.toMatch(/paus/i)
+  expect(help(container).textContent).toContain('Space or P resumes · R restarts')
+})
