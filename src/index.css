@@ -1065,6 +1065,17 @@ h1,
     min-width: 3ch;
   }
 
+  /* Hairline in the gap (8px at least), out of the flow so no column moves; it dims with its stat. */
+  .stat + .stat::before {
+    content: '';
+    position: absolute;
+    top: 0.2rem;
+    bottom: 0.2rem;
+    left: -5px;
+    width: 1px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
   /* Tighter badge: at 14px the Mute button would otherwise overflow by 1-2px near 421px. */
   .controls kbd {
     margin-left: 6px;
