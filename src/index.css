@@ -1540,11 +1540,19 @@ h1,
     align-items: baseline;
   }
 
-  /* The block is centred as a whole; the lines inside start at one edge. Not on touch, where it stays hidden. */
+  /* The lines start at the board's left edge, as the stats and the board do (#850). Not on touch, where the block stays hidden. */
   @media (pointer: fine) {
-    .help .hint-keys {
-      display: inline-block;
+    .help {
       text-align: left;
+    }
+
+    .help .hint-keys {
+      display: block;
+    }
+
+    /* The kbd margin would push the badge column 8px in from that edge. */
+    .help .hint-idea kbd:first-child {
+      margin-left: 0;
     }
   }
 }
