@@ -1100,6 +1100,15 @@ export default function App() {
             </span>
           </div>
         )}
+        {over && hitWall(game) && (
+          // Decorative: the cause text is the spoken message. Cells of the head, clamped so the 3-cell bar stays inside.
+          <span
+            className="hit-bar"
+            aria-hidden="true"
+            data-side={hitWall(game)}
+            style={{ "--at": Math.min(Math.max(hitWall(game) === "up" || hitWall(game) === "down" ? game.snake[0].x : game.snake[0].y, 1), SIZE - 2) - 1 } as CSSProperties}
+          />
+        )}
         {(ready || paused || over || leaving) && (
           // The label is drawn by CSS from data-label, so the sr-only status below the board is the only spoken copy.
           <div
