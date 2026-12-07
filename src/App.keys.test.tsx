@@ -64,3 +64,32 @@ test('the footer names Esc and R on a desktop row of its own, hidden from screen
   expect([...(row?.querySelectorAll('kbd') ?? [])].map((k) => k.textContent)).toEqual(['Esc', 'R'])
   expect(row?.closest('[aria-hidden="true"]')).not.toBeNull()
 })
+
+test('after a mouse click on Sound, Space pauses the game and Sound stays as clicked', () => {
+  // given
+  render(<App />)
+  fireEvent.keyDown(window, { key: 'ArrowRight' })
+  const sound = screen.getByRole('button', { name: 'Sound: on' })
+  sound.focus()
+
+  // when
+  fireEvent.click(sound, { detail: 1 })
+  fireEvent.keyDown(document.activeElement ?? window, { key: ' ' })
+
+  // then
+  expect(screen.getByRole('button', { name: 'Sound: off' })).toBeTruthy()
+  expect(screen.getByRole('button', { name: /Resume/ })).toBeTruthy()
+})
+
+test('after a keyboard activation of Sound, the button keeps focus', () => {
+  // given
+  render(<App />)
+  const sound = screen.getByRole('button', { name: 'Sound: on' })
+  sound.focus()
+
+  // when
+  fireEvent.click(sound, { detail: 0 })
+
+  // then
+  expect(document.activeElement).toBe(sound)
+})
