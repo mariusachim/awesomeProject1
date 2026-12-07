@@ -38,3 +38,10 @@ test('the phone stats row draws a hairline between neighbouring columns, not on 
   expect(phone).toMatch(/\.stat \+ \.stat::before \{[^}]*width: 1px/)
   expect(css.match(/\n\.stat \+ \.stat::before/)).toBeNull()
 })
+
+test('the desktop Walls and Sound buttons stack name over value, so the badge and icon stay inside (#859)', () => {
+  // given
+  const desktop = css.match(/@media \(min-width: 600px\) \{[\s\S]*?\.controls \.mode-name,\s*\.controls \.mode-value \{[^}]*\}/)?.[0]
+  // when / then
+  expect(desktop).toContain('display: block')
+})
