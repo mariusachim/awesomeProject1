@@ -827,7 +827,13 @@ export default function App() {
           pulse={last !== null}
         />
       </div>
-      <div className="controls">
+      {/* A pointer click hands the keys back to the game; a keyboard activation (detail 0) keeps focus. */}
+      <div
+        className="controls"
+        onClick={(e) => {
+          if (e.detail > 0) (e.target as HTMLElement).closest("button")?.blur();
+        }}
+      >
         <button
           ref={restartBtn}
           className={paused || over ? "pause primary" : "pause"}
