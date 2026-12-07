@@ -1028,15 +1028,26 @@ h1,
     font-size: inherit;
   }
 
-  /* Name over value, as on the phone: the inline label needs about 160px and would push the row past the board. */
-  .controls .start-speed .mode-name,
-  .controls .start-speed .mode-value {
+  /* Name over value, as on the phone: the inline label needs about 160px and would push the row past the board. Walls and Sound too (#859): inline, their badge and icon stuck out of the button. */
+  .controls .mode-name,
+  .controls .mode-value {
     display: block;
     line-height: 1.1;
   }
 
-  .controls .start-speed .mode-colon {
+  .controls .mode-colon {
     display: none;
+  }
+
+  /* The edge mark and the badge stay on the value's line; the icon sits beside the name-over-value block. */
+  .controls .walls .mode-value,
+  .controls .mode-text {
+    display: inline-block;
+    vertical-align: middle;
+  }
+
+  .controls .mode-text {
+    text-align: left;
   }
 
   .stat-value {
