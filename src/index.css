@@ -1632,3 +1632,36 @@ h1,
     }
   }
 }
+
+/* Game over by a wall: a bright bar, 3 cells long, on the hit edge next to the head; it settles to a thinner mark. */
+.hit-bar {
+  position: absolute;
+  background: #ff6b6b;
+  pointer-events: none;
+}
+.hit-bar[data-side="up"],
+.hit-bar[data-side="down"] {
+  left: calc(var(--cell) * var(--at));
+  width: calc(var(--cell) * 3);
+  height: 4px;
+}
+.hit-bar[data-side="left"],
+.hit-bar[data-side="right"] {
+  top: calc(var(--cell) * var(--at));
+  height: calc(var(--cell) * 3);
+  width: 4px;
+}
+.hit-bar[data-side="up"] { top: 0; }
+.hit-bar[data-side="down"] { bottom: 0; }
+.hit-bar[data-side="left"] { left: 0; }
+.hit-bar[data-side="right"] { right: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hit-bar {
+    animation: hit-bar-settle 600ms ease-out forwards;
+  }
+  @keyframes hit-bar-settle {
+    from { opacity: 1; filter: brightness(1.6); }
+    to { opacity: 0.85; }
+  }
+}
