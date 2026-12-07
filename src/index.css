@@ -1208,6 +1208,11 @@ h1,
   font-size: 1rem;
 }
 
+/* Start legend: softer grey (about 11:1 on the panel), so the green start line stays the one bright action (#867). */
+.legend:not(.legend-paused) {
+  color: #c8c8c8;
+}
+
 /* Desktop: swatch and label are two grid cells, so the swatches share one edge and the labels another (#770). */
 @media (min-width: 601px) {
   .legend {
