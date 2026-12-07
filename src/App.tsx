@@ -286,7 +286,7 @@ function Stat({
         {value}
       </span>
       {fill !== undefined && value !== "MAX" && (
-        <span aria-hidden="true" className="stat-max">
+        <span aria-hidden="true" className="stat-max" style={{ "--digits": String(value).length } as CSSProperties}>
           / {TOP_LEVEL}
         </span>
       )}

@@ -52,3 +52,10 @@ test('the desktop Walls and Sound buttons centre the name and value on one axis 
   // when / then
   expect(block).toContain('text-align: center')
 })
+
+test('the desktop "/ 13" follows the level digits instead of sitting at the meter end (#865)', () => {
+  // given
+  const desktop = css.match(/@media \(min-width: 601px\) \{\s*\.stat-max \{[^}]*\}/)?.[0]
+  // when / then
+  expect(desktop).toContain('var(--digits')
+})

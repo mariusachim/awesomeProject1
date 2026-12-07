@@ -118,3 +118,14 @@ test('the speed meter names its end with a level count that screen readers skip'
   expect(label?.getAttribute('aria-hidden')).toBe('true')
   expect(screen.getByText('Speed 1').textContent).not.toContain('/')
 })
+
+test('the "/ 13" text knows how many digits the level has, so it can follow them', () => {
+  // given
+  render(<App />)
+
+  // when
+  const label = meter().parentElement!.querySelector('.stat-max') as HTMLElement
+
+  // then
+  expect(label.style.getPropertyValue('--digits')).toBe('1')
+})

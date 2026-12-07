@@ -1446,7 +1446,8 @@ h1,
 @media (min-width: 601px) {
   .stat-max {
     right: auto;
-    left: calc(6rem - 2.6em);
+    /* Right after the digits of the level (about 0.85rem each) plus a small gap, so "1 / 13" reads as one value (#865). */
+    left: calc(var(--digits, 1) * 0.85rem + 4px);
   }
 }
 
