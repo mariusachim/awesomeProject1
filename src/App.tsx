@@ -599,6 +599,11 @@ export default function App() {
   const [skinPressed, setSkinPressed] = useState(0);
   const [skinShown, setSkinShown] = useState(0);
   const naming = skinPressed > skinShown;
+  const wallsMuteKeys = (
+    <span className="hint-idea hint-narrow-keys">
+      <kbd>B</kbd> walls · <kbd>M</kbd> mute
+    </span>
+  )
   const swatch = (
     <span
       key={skinPressed}
@@ -1245,10 +1250,11 @@ export default function App() {
               <kbd>C</kbd>
               {swatch} changes the snake colour
             </span>
+            {over && wallsMuteKeys}
             {over || paused ? (
               <span className="hint-idea hint-restart-keys">
                 {over ? (
-                  '\u00a0' // keeps the row's height; the panel and button already name the key (#852)
+                  '\u00a0' // keeps the footer height; the panel and button already name the key (#852)
                 ) : (
                   <>
                     <kbd>Space</kbd> or <kbd>P</kbd> resumes · <kbd>R</kbd> restarts
@@ -1265,9 +1271,7 @@ export default function App() {
                 </span>
               </>
             )}
-            <span className="hint-idea hint-narrow-keys">
-              <kbd>B</kbd> walls · <kbd>M</kbd> mute
-            </span>
+            {!over && wallsMuteKeys}
           </span>
         )}
         <span aria-hidden="true" className="hint-touch">

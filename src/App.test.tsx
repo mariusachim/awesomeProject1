@@ -1340,3 +1340,16 @@ test('pressing C changes the title colour with the skin', () => {
   // then
   expect(title.style.color).toBe('rgb(102, 170, 255)')
 })
+
+test('at game over the walls and mute row follows the colour row with no empty row between (#863)', () => {
+  // given
+  const { container } = render(<App />)
+
+  // when
+  tick(10)
+
+  // then
+  const rows = [...container.querySelectorAll('.help .hint-keys > span')].map((r) => r.textContent)
+  expect(rows[1]).toContain('changes the snake colour')
+  expect(rows[2]).toContain('B walls')
+})
