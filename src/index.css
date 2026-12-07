@@ -1039,15 +1039,12 @@ h1,
     display: none;
   }
 
-  /* The edge mark and the badge stay on the value's line; the icon sits beside the name-over-value block. */
-  .controls .walls .mode-value,
+  /* Name and value share one centre axis (#861); the edge mark, badge and icon sit beside that block. */
+  .controls .walls-text,
   .controls .mode-text {
     display: inline-block;
     vertical-align: middle;
-  }
-
-  .controls .mode-text {
-    text-align: left;
+    text-align: center;
   }
 
   .stat-value {
