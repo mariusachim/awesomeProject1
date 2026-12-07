@@ -1236,8 +1236,13 @@ h1,
   /* Paused: the panel is capped to about 190 px, so one column keeps every label on one line (#790). */
   .legend-paused {
     grid-template-columns: auto;
-    row-gap: 0.2rem;
-    margin-top: 0.5rem;
+    row-gap: 0.05rem;
+    margin-top: 0.25rem;
+  }
+
+  /* Paused with the head one row above the panel: a shorter panel keeps the 8 px gap to the snake (#854). */
+  .board-overlay-under .overlay-resume {
+    margin-top: 0.1rem;
   }
 
   .legend-swatch {
