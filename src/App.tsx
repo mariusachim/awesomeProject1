@@ -40,6 +40,7 @@ import {
   keyToDir,
   newGame,
   overlayEdge,
+  panelSnug,
   countdownCell,
   crashReason,
   crashTip,
@@ -1115,7 +1116,7 @@ export default function App() {
             data-testid="board-overlay"
             className={`board-overlay board-overlay-light ${
               over ? "" : "board-overlay-under"
-            } ${leaving ? "board-overlay-leaving" : ""} ${
+            } ${leaving ? "board-overlay-leaving" : ""} ${panelSnug(game) ? "board-overlay-snug" : ""} ${
               overlayEdge(game) === "top"
                 ? "board-overlay-top"
                 : "board-overlay-bottom"

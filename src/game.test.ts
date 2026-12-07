@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { tabTitle, tailShape, type Dir, type GameState, aheadCell, countdownCell, nearWall, foodKind, GOLDEN_CHANCE, isMilestone,trailAfter, formatTime,SHRINK_MOVES, SIZE, placeShrink, placeRock, mealPoints, cellShade, keyToDir, newGame, crashReason, crashTip, hitWall, overlayEdge, dropTip, panelCoversFood, panelCoversRow, snakeAbovePanel, panelShift, pauseIfRunning, placeBonus, placeFood, speedLevel, step, tickMs, boostMs, togglePause, turn } from './game.ts'
+import { tabTitle, tailShape, type Dir, type GameState, aheadCell, countdownCell, nearWall, foodKind, GOLDEN_CHANCE, isMilestone,trailAfter, formatTime,SHRINK_MOVES, SIZE, placeShrink, placeRock, mealPoints, cellShade, keyToDir, newGame, crashReason, crashTip, hitWall, overlayEdge, panelSnug, dropTip, panelCoversFood, panelCoversRow, snakeAbovePanel, panelShift, pauseIfRunning, placeBonus, placeFood, speedLevel, step, tickMs, boostMs, togglePause, turn } from './game.ts'
 
 const state = (over: Partial<GameState>): GameState => ({
   snake: [{ x: 5, y: 5 }, { x: 4, y: 5 }, { x: 3, y: 5 }],
@@ -1266,4 +1266,14 @@ test('game over on the middle row drops the tip, so the panel clears the head', 
   expect(edgeOf).toBe('bottom')
   expect(dropTip({ ...s, snake: [{ y: 6 }] })).toBe(false)
   expect(dropTip({ ...s, status: 'paused' })).toBe(false)
+})
+
+test('paused panel is snug when the head sits one row above it, and not when the head is far', () => {
+  // given: the start position, head one row above the centre, panel at the bottom
+  const near = state({ status: 'paused', snake: [{ x: 7, y: 6 }, { x: 7, y: 7 }], food: { x: 3, y: 2 } })
+  const far = state({ status: 'paused', snake: [{ x: 7, y: 1 }, { x: 7, y: 0 }], food: { x: 3, y: 2 } })
+  // when / then
+  expect(panelSnug(near)).toBe(true)
+  expect(panelSnug(far)).toBe(false)
+  expect(panelSnug({ ...near, status: 'running' })).toBe(false)
 })
