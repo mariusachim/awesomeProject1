@@ -32,7 +32,7 @@ test('the footer is not quiet while the colour name shows', () => {
   expect(help(container).className).not.toContain('help-quiet')
 })
 
-test('after game over the footer names only the restart keys', () => {
+test('after game over the footer does not name the restart key again (#852)', () => {
   // given
   vi.useFakeTimers()
   const { container } = render(<App />)
@@ -45,10 +45,10 @@ test('after game over the footer names only the restart keys', () => {
   // then
   vi.useRealTimers()
   expect(help(container).textContent).not.toMatch(/paus/i)
-  expect(help(container).textContent).toContain('Enter or R restarts')
+  expect(help(container).textContent).not.toContain('restarts')
 })
 
-test('after game over the restart hint is on a row of its own, as the desktop keys are while running (#835)', () => {
+test('after game over the empty restart row keeps the footer two lines high (#835)', () => {
   // given
   vi.useFakeTimers()
   const { container } = render(<App />)
@@ -59,7 +59,7 @@ test('after game over the restart hint is on a row of its own, as the desktop ke
 
   // then
   vi.useRealTimers()
-  expect(help(container).querySelector('.hint-restart-keys')?.textContent).toContain('Enter or R restarts')
+  expect(help(container).querySelector('.hint-restart-keys')?.textContent).toBe('\u00a0')
 })
 
 test('while paused the footer names the resume keys, not pausing', () => {
