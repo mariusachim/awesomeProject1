@@ -1240,9 +1240,7 @@ export default function App() {
             {over || paused ? (
               <span className="hint-idea hint-restart-keys">
                 {over ? (
-                  <>
-                    <kbd>Enter</kbd> or <kbd>R</kbd> restarts
-                  </>
+                  '\u00a0' // keeps the row's height; the panel and button already name the key (#852)
                 ) : (
                   <>
                     <kbd>Space</kbd> or <kbd>P</kbd> resumes · <kbd>R</kbd> restarts
