@@ -45,3 +45,10 @@ test('the desktop Walls and Sound buttons stack name over value, so the badge an
   // when / then
   expect(desktop).toContain('display: block')
 })
+
+test('the desktop Walls and Sound buttons centre the name and value on one axis (#861)', () => {
+  // given
+  const block = css.match(/\.controls \.walls-text,\s*\.controls \.mode-text \{[^}]*\}/)?.[0]
+  // when / then
+  expect(block).toContain('text-align: center')
+})

@@ -866,10 +866,12 @@ export default function App() {
           aria-keyshortcuts="B"
           aria-label={`Walls: ${game.wrap ? "off" : "on"}`}
         >
-          <span className="mode-name">
-            Walls<span className="mode-colon">: </span>
+          <span className="walls-text">
+            <span className="mode-name">
+              Walls<span className="mode-colon">: </span>
+            </span>
+            <span className="mode-value">{game.wrap ? "off" : "on"}</span>
           </span>
-          <span className="mode-value">{game.wrap ? "off" : "on"}</span>
           <span className={`edge-mark${game.wrap ? " edge-dashed" : ""}`} aria-hidden="true" />
           <kbd aria-hidden="true">B</kbd>
         </button>
