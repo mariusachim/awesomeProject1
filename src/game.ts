@@ -32,6 +32,10 @@ export function overlayEdge(s: { status: 'ready' | 'running' | 'paused' | 'over'
   return cost(other) < cost(away) ? other : away
 }
 
+// Paused: the head or the neck sits in or next to the panel's rows, so the phone panel tightens to keep a gap (#854).
+export const panelSnug = (s: Parameters<typeof overlayEdge>[0]): boolean =>
+  s.status === 'paused' && s.snake.slice(0, 2).some((c) => covers(overlayEdge(s), panelRows(s) + 1, c.y))
+
 export function panelCoversRow(s: Parameters<typeof overlayEdge>[0], y: number): boolean {
   return s.status !== 'running' && covers(overlayEdge(s), panelRows(s), y)
 }

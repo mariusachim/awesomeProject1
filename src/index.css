@@ -439,6 +439,15 @@ button:disabled kbd {
     padding-block: 0.25rem;
     line-height: 1.1;
   }
+
+  /* Paused with the head or neck next to the panel: lower the panel 12 px and trim its padding, so the gap stays 8 px (#854). */
+  .board-overlay-snug.board-overlay-bottom {
+    padding-bottom: 0.25rem;
+  }
+
+  .board-overlay.board-overlay-under.board-overlay-snug .overlay-panel {
+    padding-block: 0.1rem;
+  }
 }
 
 /* Game over: a tighter panel (at most 4 rows, about 100 px on a phone) that sits close to the edge. */
