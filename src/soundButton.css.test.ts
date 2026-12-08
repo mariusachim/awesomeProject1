@@ -1,8 +1,9 @@
 import { expect, it } from 'vitest'
 import css from './index.css?raw'
 
+// The desktop grid starts at its #877 comment; the phone grid (#883) comes earlier in the file.
 const rule = (selector: string) =>
-  new RegExp(`${selector.replace(/[.]/g, '\\.')}[^{}]*\\{([^}]*)\\}`).exec(css)?.[1] ?? ''
+  new RegExp(`${selector.replace(/[.]/g, '\\.')}[^{}]*\\{([^}]*)\\}`).exec(css.slice(css.indexOf('(#877)')))?.[1] ?? ''
 
 it('Walls and Sound share one grid: icon in column 1, name over value in column 2, badge in column 3', () => {
   // given
@@ -17,4 +18,20 @@ it('Walls and Sound share one grid: icon in column 1, name over value in column 
 
   // then
   expect(found).toEqual([[true, true], [true, true], [true, true]])
+})
+
+it('phone: the Walls dash and the Sound icon share the value line, before the value, under a centred name', () => {
+  // given
+  const phone = /@media \(max-width: 600px\) \{([\s\S]*?)\n\}\n/.exec(css)?.[1] ?? ''
+  const phoneRule = (s: string) => new RegExp(`${s.replace(/[.]/g, '\\.')}[^{}]*\\{([^}]*)\\}`).exec(phone)?.[1] ?? ''
+
+  // when
+  const marks = ['.controls .walls .edge-mark', '.controls .mute .sound-icon'].map(phoneRule)
+  const values = phoneRule('.controls .mode-value')
+  const names = phoneRule('.controls .mode-name')
+
+  // then
+  expect(marks.map((m) => /grid-column:\s*1\b/.test(m) && /grid-row:\s*2\b/.test(m))).toEqual([true, true])
+  expect(/grid-column:\s*2\b/.test(values) && /grid-row:\s*2\b/.test(values)).toBe(true)
+  expect(/grid-column:\s*1\s*\/\s*-1/.test(names) && /text-align:\s*center/.test(names)).toBe(true)
 })

@@ -219,6 +219,41 @@ button:disabled kbd {
     margin-right: 4px;
   }
 
+  /* Walls and Sound share one grid (#883): name centred on top, state mark then value on the second line. */
+  .controls .walls,
+  .controls .mute {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 4px;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+  }
+
+  .controls .walls-text,
+  .controls .mute .mode-text {
+    display: contents;
+  }
+
+  .controls .mode-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    text-align: center;
+  }
+
+  .controls .walls .edge-mark,
+  .controls .mute .sound-icon {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+    width: 16px;
+  }
+
+  .controls .mode-value {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
   /* Name over value: the name small and muted, the value at full colour, no colon at a line end. */
   .mode-name,
   .mode-value {
