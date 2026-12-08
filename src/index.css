@@ -1318,7 +1318,7 @@ h1,
   /* Paused: the panel is capped to about 190 px, so one column keeps every label on one line (#790). */
   .legend-paused {
     grid-template-columns: auto;
-    row-gap: 0.05rem;
+    row-gap: 0.2rem;
     margin-top: 0.25rem;
   }
 
