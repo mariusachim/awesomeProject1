@@ -1204,8 +1204,8 @@ test('crashTip gives a tip for a wall, self and rock crash', () => {
 
   // when / then
   expect(crashTip(base)).toContain('Turn before the edge')
-  expect(crashTip({ ...base, wrap: true, snake: [{ x: 5, y: 5 }, { x: 5, y: 4 }], dir: 'up' })).toContain('Leave room')
-  expect(crashTip({ ...base, snake: [{ x: 5, y: 5 }], rocks: [{ x: 5, y: 4 }] })).toContain('Watch for new rocks')
+  expect(crashTip({ ...base, wrap: true, snake: [{ x: 5, y: 5 }, { x: 5, y: 4 }], dir: 'up' })).toContain('Keep the tail')
+  expect(crashTip({ ...base, snake: [{ x: 5, y: 5 }], rocks: [{ x: 5, y: 4 }] })).toContain('Look two cells')
 })
 
 test('crashTip names the first apple when the score is 0', () => {
@@ -1215,7 +1215,7 @@ test('crashTip names the first apple when the score is 0', () => {
   const rock = { ...base, snake: [{ x: 5, y: 5 }], rocks: [{ x: 5, y: 4 }] }
 
   // when / then
-  for (const s of [base, self, rock]) expect(crashTip(s)).toBe('Steer to the apple to score your first point.')
+  for (const s of [base, self, rock]) expect(crashTip(s)).toBe('Eat an apple to score.')
 })
 
 test.each([
