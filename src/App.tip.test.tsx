@@ -22,6 +22,6 @@ test('a zero-score wall crash shows the first-apple tip once and announces it', 
 
   // then
   const tip = 'Eat an apple to score.'
-  expect(container.querySelectorAll(`.overlay-detail[data-text="${tip}"]`)).toHaveLength(1)
+  expect(container.querySelectorAll('.tip-swatch[aria-hidden="true"]')).toHaveLength(1)
   expect(screen.getByRole('alert').textContent).toContain(tip)
 })

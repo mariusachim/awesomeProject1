@@ -1754,3 +1754,11 @@ h1,
     to { opacity: 0.85; }
   }
 }
+
+/* Game over with 0 points: the tip names the apple with a small red swatch (#885). Static. */
+.tip-swatch {
+  width: 0.8rem;
+  height: 0.8rem;
+  margin: 0 0.25rem 0 0;
+  vertical-align: -0.05rem;
+}
