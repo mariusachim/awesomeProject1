@@ -3,10 +3,10 @@
   color-scheme: dark;
 }
 
-/* The cell grows with the window height, 24 to 32 px; 332px is the page around the 15 rows (32 px fits at 812; the footer takes three lines, #837). */
+/* The cell grows with the window height, 24 to 32 px; 348px is the page around the 15 rows (32 px fits at 828; the footer takes three lines, #837; 800 px high gives a 30 px cell and no scroll, #869). */
 @media (min-width: 600px) {
   :root {
-    --cell: clamp(24px, calc((100dvh - 332px) / 15), 32px);
+    --cell: clamp(24px, calc((100dvh - 348px) / 15), 32px);
   }
 }
 
