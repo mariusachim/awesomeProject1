@@ -1014,8 +1014,25 @@ h1,
     flex-grow: 1.05;
   }
 
-  .controls .sound-icon {
-    margin-right: 3px;
+  /* Name centred over the value line, which holds the icon, the value and the key hint (#871). */
+  .controls .mute {
+    display: grid;
+    grid-template-columns: auto auto auto;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .controls .mute .mode-text {
+    display: contents;
+  }
+
+  .controls .mute .mode-name {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .controls .mute .sound-icon {
+    margin-right: 6px;
   }
 
   .controls .start-speed {
