@@ -1031,8 +1031,22 @@ h1,
     text-align: center;
   }
 
+  .controls .mute .mode-name {
+    grid-row: 1;
+  }
+
+  /* Explicit row 2: in DOM order the icon would take row 2 alone and push the value and badge to row 3. */
   .controls .mute .sound-icon {
+    grid-row: 2;
     margin-right: 6px;
+  }
+
+  .controls .mute .mode-value {
+    grid-row: 2;
+  }
+
+  .controls .mute kbd {
+    grid-row: 2;
   }
 
   .controls .start-speed {
