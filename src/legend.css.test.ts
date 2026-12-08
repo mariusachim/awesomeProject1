@@ -59,3 +59,11 @@ test('the desktop "/ 13" follows the level digits instead of sitting at the mete
   // when / then
   expect(desktop).toContain('var(--digits')
 })
+
+test('the zero-score tip words draw their data-text beside the swatch (#887)', () => {
+  // given
+  const rule = css.match(/\.overlay-detail-swatch \.overlay-detail::after \{[^}]*\}/)?.[0]
+  // when / then
+  expect(rule).toContain('content: attr(data-text)')
+  expect(rule).toContain('font-size: 1.2rem')
+})

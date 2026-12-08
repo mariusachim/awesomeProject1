@@ -707,6 +707,13 @@ button:disabled kbd {
   color: #c8c8c8;
 }
 
+/* The zero-score tip spans have no overlay-line class, so they draw their own text (#887). */
+.overlay-detail-swatch .overlay-detail::after {
+  content: attr(data-text);
+  font-size: 1.2rem;
+  white-space: nowrap;
+}
+
 /* Time, Apples and Longest wrap as whole items, so no line starts with a stray separator. */
 .overlay-stats {
   display: flex;
