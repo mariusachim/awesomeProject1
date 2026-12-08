@@ -1193,7 +1193,15 @@ export default function App() {
                       data-text="New high score!"
                     />
                   )}
-                  {tip && !dropTip(game) && <span className="overlay-line overlay-detail" data-text={tip} />}
+                  {tip && !dropTip(game) && (game.score === 0 ? (
+                    <span className="overlay-line overlay-detail-swatch">
+                      <span className="overlay-detail" data-text={"Eat\u00a0an\u00a0"} />
+                      <span className="legend-swatch tip-swatch" style={FOOD_LOOK} aria-hidden="true" />
+                      <span className="overlay-detail" data-text={"apple\u00a0to\u00a0score."} />
+                    </span>
+                  ) : (
+                    <span className="overlay-line overlay-detail" data-text={tip} />
+                  ))}
                   <span
                     className="overlay-line overlay-hint overlay-restart hint-keys"
                     data-text={"Press Enter\u00a0or\u00a0R to restart"}
