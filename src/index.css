@@ -1014,51 +1014,35 @@ h1,
     flex-grow: 1.05;
   }
 
-  /* Name centred over the value line, which holds the icon, the value and the key hint (#871). */
+  /* Walls and Sound share one grid (#877): icon left, name over value, key badge right. */
+  .controls .walls,
   .controls .mute {
     display: grid;
     grid-template-columns: auto auto auto;
+    column-gap: 6px;
     justify-content: center;
     align-items: center;
   }
 
-  .controls .mute .mode-text {
-    display: contents;
-  }
-
-  .controls .mute .mode-name {
-    grid-column: 1 / -1;
-    text-align: center;
-  }
-
-  .controls .mute .mode-name {
-    grid-row: 1;
-  }
-
-  /* Explicit row 2: in DOM order the icon would take row 2 alone and push the value and badge to row 3. */
+  .controls .walls .edge-mark,
   .controls .mute .sound-icon {
-    grid-row: 2;
-    margin-right: 6px;
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
   }
 
-  .controls .mute .mode-value {
-    grid-row: 2;
+  .controls .walls-text,
+  .controls .mute .mode-text {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
   }
 
+  .controls .walls kbd,
   .controls .mute kbd {
-    grid-row: 2;
-  }
-
-  /* Icon first, then the value, then the badge, as on Sound (#875). Order only: the DOM and the phone keep the old layout. */
-  .controls .walls {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .controls .walls .edge-mark {
-    order: -1;
-    margin: 0 6px 0 0;
+    grid-column: 3;
+    grid-row: 1;
+    margin-left: 0;
   }
 
   .controls .start-speed {

@@ -2,15 +2,19 @@ import { expect, it } from 'vitest'
 import css from './index.css?raw'
 
 const rule = (selector: string) =>
-  new RegExp(`${selector.replace(/[.]/g, '\\.')}\\s*\\{([^}]*)\\}`).exec(css)?.[1] ?? ''
+  new RegExp(`${selector.replace(/[.]/g, '\\.')}[^{}]*\\{([^}]*)\\}`).exec(css)?.[1] ?? ''
 
-it('the Sound button puts the icon, the value and the M badge on the row under the name', () => {
+it('Walls and Sound share one grid: icon in column 1, name over value in column 2, badge in column 3', () => {
   // given
-  const parts = ['.controls .mute .sound-icon', '.controls .mute .mode-value', '.controls .mute kbd']
+  const cols = [
+    ['.controls .walls .edge-mark', '.controls .mute .sound-icon'],
+    ['.controls .walls-text', '.controls .mute .mode-text'],
+    ['.controls .walls kbd', '.controls .mute kbd'],
+  ]
 
   // when
-  const rows = parts.map((p) => /grid-row:\s*2/.test(rule(p)))
+  const found = cols.map((pair, i) => pair.map((p) => new RegExp(`grid-column:\\s*${i + 1}\\b`).test(rule(p))))
 
   // then
-  expect(rows).toEqual([true, true, true])
+  expect(found).toEqual([[true, true], [true, true], [true, true]])
 })
