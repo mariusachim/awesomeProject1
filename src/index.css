@@ -1399,6 +1399,13 @@ h1,
 
 .hint-idea .skin-swatch {
   margin-left: 0.4em;
+  align-self: center;
+}
+
+/* A flex row drops the space before "changes", so the margins alone set both gaps (#891). */
+.hint-idea:has(.skin-swatch) {
+  display: flex;
+  align-items: baseline;
 }
 
 .skin-swatch {
@@ -1620,12 +1627,6 @@ h1,
 
   .hint-idea + .hint-idea {
     margin-left: 0;
-  }
-
-  /* The swatch follows the C badge, so no line reserves an indent and the three badges share the left edge. */
-  .hint-idea:has(.skin-swatch) {
-    display: flex;
-    align-items: baseline;
   }
 
   /* The lines start at the board's left edge, as the stats and the board do (#850). Not on touch, where the block stays hidden. */
