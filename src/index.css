@@ -1049,6 +1049,18 @@ h1,
     grid-row: 2;
   }
 
+  /* Icon first, then the value, then the badge, as on Sound (#875). Order only: the DOM and the phone keep the old layout. */
+  .controls .walls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .controls .walls .edge-mark {
+    order: -1;
+    margin: 0 6px 0 0;
+  }
+
   .controls .start-speed {
     flex-grow: 0.95;
     padding-block: 4px;
