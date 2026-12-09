@@ -28,10 +28,10 @@ test('no ring shows before a meal', () => {
 })
 
 test('a ring appears on the eaten cell, under the snake, and is keyed by the score', () => {
-  // given: head 7,7 and food 8,0 at random 0
+  // given: head 7,7 and food 8,1 at random 0
   render(<App />)
   fireEvent.keyDown(window, { key: 'ArrowUp' })
-  run(1400)
+  run(1200)
   fireEvent.keyDown(window, { key: 'ArrowRight' })
 
   // when
@@ -39,7 +39,7 @@ test('a ring appears on the eaten cell, under the snake, and is keyed by the sco
 
   // then
   const ring = screen.getByTestId('eat-ring')
-  expect(ring.getAttribute('data-pos')).toBe('8,0')
+  expect(ring.getAttribute('data-pos')).toBe('8,1')
   expect(ring.getAttribute('aria-hidden')).toBe('true')
   expect(screen.getAllByTestId('eat-ring')).toHaveLength(1)
   expect(ring.compareDocumentPosition(screen.getByTestId('head')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()

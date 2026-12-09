@@ -18,10 +18,10 @@ afterEach(() => {
 const key = (k: string) => fireEvent.keyDown(window, { key: k })
 const tick = (ms = 200) => act(() => vi.advanceTimersByTime(ms))
 const drawn = () => document.querySelector('.overlay-score')?.getAttribute('data-text')
-// head 7,7 and food 8,0: one meal, then up into the wall.
+// head 7,7 and food 8,1: one meal, then up into the wall.
 const crashWithOne = () => {
   key('ArrowUp')
-  for (let i = 0; i < 7; i++) tick()
+  for (let i = 0; i < 6; i++) tick()
   key('ArrowRight')
   tick()
   key('ArrowUp')

@@ -241,17 +241,16 @@ test('game over speaks the result once and adds nothing visible below the board'
 })
 
 test('the game over overlay shows the streak meals, and screen readers hear them', () => {
-  // given: eat the food at 8,0, then the next one at 0,0 ten moves later
+  // given: eat the food at 8,1, then the next one at 0,0 ten moves later
   render(<App />)
   key('ArrowUp')
-  act(() => vi.advanceTimersByTime(200 * 7))
+  act(() => vi.advanceTimersByTime(200 * 6))
   key('ArrowRight')
   act(() => vi.advanceTimersByTime(200 * 1))
-  key('ArrowDown')
+  key('ArrowUp')
   act(() => vi.advanceTimersByTime(200))
   key('ArrowLeft')
   act(() => vi.advanceTimersByTime(200 * 8))
-  key('ArrowUp')
 
   // when
   act(() => vi.advanceTimersByTime(200 * 30))
@@ -287,7 +286,7 @@ test('a new high score shows on the board too', () => {
   render(<App />)
   // the food sits at 8,0 and the snake starts at 7,7 heading right
   key('ArrowUp')
-  act(() => vi.advanceTimersByTime(200 * 7))
+  act(() => vi.advanceTimersByTime(200 * 6))
   key('ArrowRight')
   act(() => vi.advanceTimersByTime(200 * 1))
   act(() => vi.advanceTimersByTime(200 * 30))

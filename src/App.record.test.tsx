@@ -17,19 +17,17 @@ const key = (k: string) => fireEvent.keyDown(window, { key: k })
 // The food sits at 0,0 and the snake starts at 7,7: the first meal.
 const eat = () => {
   key('ArrowUp')
-  tick(7)
+  tick(6)
   key('ArrowRight')
   tick(1)
 }
-// The next food sits on the top row: down, left to its column, up.
+// The next food sits on the top row: up to the top row, then left to its column.
 const eatAgain = () => {
   const x = Number(screen.getByTestId('food').getAttribute('data-pos')!.split(',')[0])
-  key('ArrowDown')
+  key('ArrowUp')
   tick(1)
   key('ArrowLeft')
   tick(8 - x)
-  key('ArrowUp')
-  tick(1)
 }
 const record = () => screen.getByText(/^Score: \d+$/).closest('p')!.getAttribute('data-record')
 

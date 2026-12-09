@@ -35,7 +35,7 @@ test('on a new record the high score stat stays out of the dimming', () => {
   // given
   render(<App />)
   key('ArrowUp')
-  tick(7)
+  tick(6)
   key('ArrowRight')
 
   // when

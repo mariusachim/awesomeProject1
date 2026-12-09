@@ -1246,6 +1246,20 @@ test('the first apple is ahead of the head for any random pick', () => {
   for (const g of games) expect(g.food.x).toBeGreaterThan(g.snake[0].x)
 })
 
+test('the first apple is never on the outer ring, in either walls mode', () => {
+  // given
+  const picks = Array.from({ length: 101 }, (_, i) => i / 101)
+  // when
+  const games = picks.flatMap((r) => [newGame(() => r), newGame(() => r, true)])
+  // then
+  for (const { food: f } of games) {
+    expect(f.x).toBeGreaterThanOrEqual(1)
+    expect(f.x).toBeLessThanOrEqual(SIZE - 2)
+    expect(f.y).toBeGreaterThanOrEqual(1)
+    expect(f.y).toBeLessThanOrEqual(SIZE - 2)
+  }
+})
+
 test('paused: a body cell on the last legend row stays under the panel text, the head stays above', () => {
   // given
   const s = state({ status: 'paused', snake: [{ x: 7, y: 8 }, { x: 7, y: 7 }], food: { x: 3, y: 12 } })

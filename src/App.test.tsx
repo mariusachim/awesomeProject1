@@ -456,7 +456,7 @@ test('Enter does nothing while the game runs', () => {
 // High score: with Math.random = 0 the food sits at 0,0; the snake starts at 7,7 heading right.
 const eatFood = () => {
   fireEvent.keyDown(window, { key: 'ArrowUp' })
-  tick(7)
+  tick(6)
   fireEvent.keyDown(window, { key: 'ArrowRight' })
   tick(1)
 }
@@ -529,13 +529,13 @@ test('after eating the snake moves every 190 ms', () => {
   advance(189)
 
   // then
-  expect(head()).toBe('8,0')
+  expect(head()).toBe('8,1')
 
   // when
   advance(1)
 
   // then
-  expect(head()).toBe('8,1')
+  expect(head()).toBe('8,2')
 })
 
 test('pausing and resuming keeps the speed of the score', () => {
@@ -553,7 +553,7 @@ test('pausing and resuming keeps the speed of the score', () => {
   advance(190)
 
   // then
-  expect(head()).toBe('8,1')
+  expect(head()).toBe('8,2')
 })
 
 test('a restart after eating goes back to 200 ms', () => {
@@ -1239,7 +1239,7 @@ test('game over with the food under the panel leaves the food columns free of pa
 
 test('start screen puts the panel on the edge away from a food in row 9', () => {
   // given
-  vi.spyOn(Math, 'random').mockReturnValue(0.6)
+  vi.spyOn(Math, 'random').mockReturnValue(0.65)
 
   // when
   renderReady(<App />)

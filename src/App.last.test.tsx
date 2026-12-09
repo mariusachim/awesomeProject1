@@ -77,10 +77,10 @@ test('the Last game value bumps when the next run starts, not before', () => {
   expect(value().classList.contains('bump')).toBe(true)
 })
 
-// head 7,7 and food 8,0: up 7 cells, then right; the next tick is the meal.
+// head 7,7 and food 8,1: up 6 cells, then right; the next tick is the meal.
 const eat = () => {
   fireEvent.keyDown(window, { key: 'ArrowUp' })
-  act(() => vi.advanceTimersByTime(200 * 7))
+  act(() => vi.advanceTimersByTime(200 * 6))
   fireEvent.keyDown(window, { key: 'ArrowRight' })
   act(() => vi.advanceTimersByTime(200))
 }

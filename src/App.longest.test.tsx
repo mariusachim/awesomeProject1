@@ -86,7 +86,7 @@ test('game over after an apple shows the Time, Apples and Longest line, and afte
 
   // when
   fireEvent.keyDown(window, { key: 'ArrowUp' })
-  act(() => vi.advanceTimersByTime(200 * 7))
+  act(() => vi.advanceTimersByTime(200 * 6))
   fireEvent.keyDown(window, { key: 'ArrowRight' })
   act(() => vi.advanceTimersByTime(200 * 30))
 
