@@ -1247,7 +1247,7 @@ export default function App() {
           </div>
         )}
       </div>
-      <p className={game.status === "running" && !naming ? "help help-quiet" : "help"}>
+      <p className={game.status === "running" && !naming ? "help help-quiet" : paused && !naming ? "help help-paused" : "help"}>
         <span className="sr-only">Arrows or WASD move, C changes the snake colour, swipe on the board to turn</span>
         {naming ? (
           <span aria-hidden="true" style={{ color: SKINS[skin].head }}>

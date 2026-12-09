@@ -1607,7 +1607,9 @@ h1,
 
 /* While the snake runs the hints step back so the board holds the eye. #9a9a9a on #161616 is about 6.5:1. */
 .help-quiet,
-.help-quiet kbd {
+.help-quiet kbd,
+.help-paused .hint-keys > span:not(.hint-restart-keys),
+.help-paused .hint-keys > span:not(.hint-restart-keys) kbd {
   color: #9a9a9a;
 }
 
