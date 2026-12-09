@@ -16,10 +16,10 @@ const tick = (n = 1) => {
   for (let i = 0; i < n; i++) act(() => vi.advanceTimersByTime(200))
 }
 const cls = () => screen.getByTestId('head').classList
-// head 7,7 and food 8,0: up 7 cells, then right; the meal is the right tick.
+// head 7,7 and food 8,1: up 6 cells, then right; the meal is the right tick.
 const approach = () => {
   fireEvent.keyDown(window, { key: 'ArrowUp' })
-  tick(7)
+  tick(6)
   fireEvent.keyDown(window, { key: 'ArrowRight' })
 }
 
@@ -66,7 +66,7 @@ test('a +1 label shows on the head cell on a meal and is gone after 600 ms', () 
   const label = screen.getByTestId('gain-label')
   expect(label.textContent).toBe('+1')
   expect(label.getAttribute('aria-hidden')).toBe('true')
-  expect(label.classList.contains('gain-down')).toBe(true) // food at the top row: floats down
+  expect(label.classList.contains('gain-down')).toBe(false) // food in row 1, not the top row: floats up
   act(() => vi.advanceTimersByTime(600))
   expect(screen.queryByTestId('gain-label')).toBeNull()
 })

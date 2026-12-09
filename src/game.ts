@@ -188,9 +188,9 @@ export function placeRock(s: Pick<GameState, 'snake' | 'food' | 'bonus' | 'rocks
   return free[Math.floor(rand() * free.length)] ?? null
 }
 
-// The first apple sits ahead of the start heading (right), so the first run has a goal in front.
+// The first apple sits ahead of the start heading (right) and off the outer ring, so the first goal is not stuck at a wall.
 const firstFood = (snake: Cell[], rand: Rand): Cell => {
-  const ahead = freeCells(snake).filter((c) => c.x > snake[0].x)
+  const ahead = freeCells(snake).filter((c) => c.x > snake[0].x && [c.x, c.y].every((n) => n > 0 && n < SIZE - 1))
   return ahead[Math.floor(rand() * ahead.length)]
 }
 

@@ -40,7 +40,7 @@ afterEach(() => {
 const tick = (n = 1) => act(() => vi.advanceTimersByTime(200 * n))
 const eatFood = () => {
   fireEvent.keyDown(window, { key: 'ArrowUp' })
-  tick(7)
+  tick(6)
   fireEvent.keyDown(window, { key: 'ArrowRight' })
   tick(1)
 }
