@@ -67,3 +67,10 @@ test('the zero-score tip words draw their data-text beside the swatch (#887)', (
   expect(rule).toContain('content: attr(data-text)')
   expect(rule).toContain('font-size: 1.2rem')
 })
+
+test('the game over restart line pulses after the fade-in, only with motion allowed (#910)', () => {
+  // given
+  const motion = css.match(/@media \(prefers-reduced-motion: no-preference\) \{(?:(?!\n\}\n)[\s\S])*?\.board-overlay:not\(\.board-overlay-under\) \.overlay-restart::after \{[^}]*\}/)?.[0]
+  // when / then
+  expect(motion).toContain('animation: start-hint-pulse 1.6s ease-in-out 490ms infinite alternate both')
+})
