@@ -937,7 +937,7 @@ export default function App() {
         )}
       </div>
       <div
-        className={`board${over ? " board-over" : ""}${game.wrap ? " board-wrap" : ""}${flashing ? " board-milestone" : ""}${speeding ? " board-speed" : ""}${switched ? " board-walls-pulse" : ""}${nearWall(game) ? " board-wall" : ""}`}
+        className={`board${over ? " board-over" : ""}${paused ? " board-paused" : ""}${game.wrap ? " board-wrap" : ""}${flashing ? " board-milestone" : ""}${speeding ? " board-speed" : ""}${switched ? " board-walls-pulse" : ""}${nearWall(game) ? " board-wall" : ""}`}
         data-testid="board"
         role="group"
         aria-label="Game board"

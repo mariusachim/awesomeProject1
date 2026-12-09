@@ -344,6 +344,17 @@ button:disabled kbd {
   border-style: dashed;
 }
 
+/* Paused: amber (#f5b82e on #1e1e1e is about 9:1); over and near-wall come after, so red wins. */
+.board-paused {
+  border-color: #f5b82e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .board {
+    transition: border-color 150ms ease-out;
+  }
+}
+
 /* Colour is the steady state, so it holds with reduced motion too. */
 .board-over,
 .board-wall {
