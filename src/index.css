@@ -693,6 +693,11 @@ button:disabled kbd {
     animation-delay: 390ms;
   }
 
+  /* After the fade-in (490 ms) the restart text pulses like the start hint (#910); 0.7 stays above 4.5:1. */
+  .board-overlay:not(.board-overlay-under) .overlay-restart::after {
+    animation: start-hint-pulse 1.6s ease-in-out 490ms infinite alternate both;
+  }
+
   /* The board dims in over 250 ms first; the panel box and its text follow 150 ms later (#908). */
   .board-overlay:not(.board-overlay-under) {
     animation: dim-in 250ms ease-out both;
