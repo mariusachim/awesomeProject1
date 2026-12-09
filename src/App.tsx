@@ -715,7 +715,11 @@ export default function App() {
     const a = document.activeElement;
     if (over && (a === document.body || a?.closest(".controls"))) restartBtn.current?.focus();
   }, [over]);
-  const toggleMute = () => setMuted((m) => !m);
+  const [soundPressed, setSoundPressed] = useState(0);
+  const toggleMute = () => {
+    setMuted((m) => !m);
+    setSoundPressed((n) => n + 1);
+  };
   const [startBumped, setStartBumped] = useState(false);
   const cycleStart = () => {
     const next = nextStart(start);
@@ -888,7 +892,8 @@ export default function App() {
           aria-label={`Sound: ${muted ? "off" : "on"}`}
         >
           <svg
-            className="sound-icon"
+            key={soundPressed}
+            className={soundPressed > 0 ? "sound-icon sound-pulse" : "sound-icon"}
             data-testid={muted ? "sound-off" : "sound-on"}
             viewBox="0.5 2 15 12"
             aria-hidden="true"
