@@ -74,3 +74,19 @@ test('while paused the footer names the resume keys, not pausing', () => {
   expect(help(container).textContent).not.toMatch(/paus/i)
   expect(help(container).textContent).toContain('Space or P resumes · R restarts')
 })
+
+test('while paused the footer marks all lines but the resume line to dim (#914)', () => {
+  // given
+  const { container } = render(<App />)
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+  expect(help(container).className).not.toContain('help-paused')
+
+  // when
+  fireEvent.keyDown(window, { key: 'p' })
+
+  // then
+  expect(help(container).className).toContain('help-paused')
+  expect(help(container).querySelector('.hint-restart-keys')?.textContent).toContain('resumes')
+  fireEvent.keyDown(window, { key: ' ' })
+  expect(help(container).className).not.toContain('help-paused')
+})
