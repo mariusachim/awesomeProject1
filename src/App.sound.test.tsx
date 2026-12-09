@@ -259,3 +259,26 @@ test('both sound states draw the speaker in the same cropped box, hidden from as
   expect(box().getAttribute('viewBox')).toBe(on)
   expect(box().getAttribute('aria-hidden')).toBe('true')
 })
+
+test('the sound icon pulses after M or a click, not on first render', () => {
+  // given
+  render(<App />)
+  expect(screen.getByTestId('sound-on').classList.contains('sound-pulse')).toBe(false)
+  // when
+  fireEvent.keyDown(window, { key: 'm' })
+  // then
+  expect(screen.getByTestId('sound-off').classList.contains('sound-pulse')).toBe(true)
+  // when
+  fireEvent.click(screen.getByRole('button', { name: 'Sound: off' }))
+  // then
+  expect(screen.getByTestId('sound-on').classList.contains('sound-pulse')).toBe(true)
+})
+
+test('a restored muted state does not pulse', () => {
+  // given
+  localStorage.setItem('snake.muted', '1')
+  // when
+  render(<App />)
+  // then
+  expect(screen.getByTestId('sound-off').classList.contains('sound-pulse')).toBe(false)
+})

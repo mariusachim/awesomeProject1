@@ -1438,6 +1438,13 @@ h1,
   }
 }
 
+/* Keyed by the M counter in App, so each toggle remounts the icon and restarts this; transform only. */
+@media (prefers-reduced-motion: no-preference) {
+  .sound-pulse {
+    animation: swatch-pulse 300ms ease-out;
+  }
+}
+
 @keyframes swatch-pulse {
   40% {
     transform: scale(1.4);
