@@ -1015,7 +1015,7 @@ export default function App() {
                           turned.y === c.y
                         ? "head-turn"
                         : undefined,
-                undefined,
+                "Snake head",
                 EYES[game.dir].map(eye(game.status === "ready", over)),
               )
             : cell(
@@ -1055,7 +1055,7 @@ export default function App() {
                 ? "pulse food-over-panel"
                 : "pulse"
           }${game.golden ? " golden-glow" : ""}`,
-          game.golden ? "Golden apple" : undefined,
+          game.golden ? "Golden apple" : "Apple, grows the snake",
         )}
         {game.bonus &&
           cell(
