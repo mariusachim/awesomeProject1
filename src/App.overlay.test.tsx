@@ -494,3 +494,18 @@ test('game over has a separate cause line for the phone heading', () => {
   expect(panel?.getAttribute('data-heading')).toBe('Game over')
   expect(panel?.querySelector('.overlay-cause')?.getAttribute('data-text')).toBe('You hit the wall')
 })
+
+test('the board border is amber while paused only', () => {
+  // given
+  render(<App />)
+  const board = screen.getByTestId('board')
+
+  // when / then
+  expect(board.classList.contains('board-paused')).toBe(false)
+  key('ArrowRight')
+  expect(board.classList.contains('board-paused')).toBe(false)
+  key('p')
+  expect(board.classList.contains('board-paused')).toBe(true)
+  key('p')
+  expect(board.classList.contains('board-paused')).toBe(false)
+})
