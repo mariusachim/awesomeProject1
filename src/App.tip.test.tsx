@@ -25,3 +25,18 @@ test('a zero-score wall crash shows the first-apple tip once and announces it', 
   expect(container.querySelectorAll('.tip-swatch[aria-hidden="true"]')).toHaveLength(1)
   expect(screen.getByRole('alert').textContent).toContain(tip)
 })
+
+test('the zero-score tip swatch is the golden apple when the board food is golden', () => {
+  // given: the first roll places the food, the second makes it golden
+  vi.spyOn(Math, 'random').mockReturnValueOnce(0).mockReturnValueOnce(0.95).mockReturnValue(0)
+  const { container } = render(<App />)
+
+  // when
+  fireEvent.keyDown(window, { key: 'ArrowUp' })
+  act(() => vi.advanceTimersByTime(200 * 30))
+
+  // then
+  const swatch = container.querySelector('.tip-swatch') as HTMLElement
+  expect(swatch.className).toContain('golden-glow')
+  expect(screen.getByRole('alert').textContent).toContain('Eat an apple to score.')
+})

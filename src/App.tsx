@@ -1196,7 +1196,7 @@ export default function App() {
                   {tip && !dropTip(game) && (game.score === 0 ? (
                     <span className="overlay-line overlay-detail-swatch">
                       <span className="overlay-detail" data-text={"Eat\u00a0an\u00a0"} />
-                      <span className="legend-swatch tip-swatch" style={FOOD_LOOK} aria-hidden="true" />
+                      <span className={`legend-swatch tip-swatch${game.golden ? " golden-glow" : ""}`} style={game.golden ? GOLDEN_LOOK : FOOD_LOOK} aria-hidden="true" />
                       <span className="overlay-detail" data-text={"apple\u00a0to\u00a0score."} />
                     </span>
                   ) : (
