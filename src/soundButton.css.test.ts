@@ -35,3 +35,16 @@ it('phone: the Walls dash and the Sound icon share the value line, before the va
   expect(/grid-column:\s*2\b/.test(values) && /grid-row:\s*2\b/.test(values)).toBe(true)
   expect(/grid-column:\s*1\s*\/\s*-1/.test(names) && /text-align:\s*center/.test(names)).toBe(true)
 })
+
+it('desktop: the Walls and Sound values are bold, like the Start speed value (#912)', () => {
+  // given
+  const desktop = /@media \(min-width: 601px\) \{([\s\S]*?)\n\}\n/.exec(css)?.[1] ?? ''
+
+  // when
+  const bold = ['.walls', '.mute', '.start-speed'].map((b) =>
+    new RegExp(`(^|[\\s,])\\${b} \\.mode-value[^{}]*\\{[^}]*font-weight:\\s*bold`).test(desktop),
+  )
+
+  // then
+  expect(bold).toEqual([true, true, true])
+})

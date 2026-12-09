@@ -94,6 +94,8 @@ button:disabled {
     white-space: nowrap;
   }
 
+  .walls .mode-value,
+  .mute .mode-value,
   .start-speed .mode-value {
     font-weight: bold;
   }
