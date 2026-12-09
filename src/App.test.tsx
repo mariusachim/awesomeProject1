@@ -178,7 +178,7 @@ test('the eyes stay on the head when the game is over and add no announcement', 
   // then
   expect(screen.getAllByTestId('eye')).toHaveLength(2)
   screen.getAllByTestId('eye').forEach((e) => expect(e.getAttribute('aria-hidden')).toBe('true'))
-  expect(screen.getByTestId('head').getAttribute('aria-label')).toBeNull()
+  expect(screen.getByTestId('head').getAttribute('aria-label')).toBe('Snake head')
 })
 
 test('the head has an outline that the body cells do not have', () => {
