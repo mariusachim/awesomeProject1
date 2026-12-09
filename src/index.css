@@ -672,25 +672,40 @@ button:disabled kbd {
   }
 }
 
-/* Game over: the lines fade in one by one (cause, score, stats, restart hint), done by 340 ms. */
+/* Game over: the lines fade in one by one (cause, score, stats, restart hint), start after 150 ms, done by 490 ms. */
 @media (prefers-reduced-motion: no-preference) {
   .board-overlay:not(.board-overlay-under) .overlay-panel::before,
   .board-overlay:not(.board-overlay-under) .overlay-score,
   .board-overlay:not(.board-overlay-under) .overlay-detail,
   .board-overlay:not(.board-overlay-under) .overlay-restart {
-    animation: fade-in 100ms ease-out both;
+    animation: fade-in 100ms ease-out 150ms both;
   }
 
   .board-overlay:not(.board-overlay-under) .overlay-score {
-    animation-delay: 80ms;
+    animation-delay: 230ms;
   }
 
   .board-overlay:not(.board-overlay-under) .overlay-detail {
-    animation-delay: 160ms;
+    animation-delay: 310ms;
   }
 
   .board-overlay:not(.board-overlay-under) .overlay-restart {
-    animation-delay: 240ms;
+    animation-delay: 390ms;
+  }
+
+  /* The board dims in over 250 ms first; the panel box and its text follow 150 ms later (#908). */
+  .board-overlay:not(.board-overlay-under) {
+    animation: dim-in 250ms ease-out both;
+  }
+
+  @keyframes dim-in {
+    from {
+      background-color: transparent;
+    }
+  }
+
+  .board-overlay:not(.board-overlay-under) .overlay-panel {
+    animation: fade-in 100ms ease-out 150ms both;
   }
 }
 
