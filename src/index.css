@@ -517,8 +517,14 @@ button:disabled kbd {
   }
 
   /* One line for "Game over": a shorter panel; it widens to fit, up to the board. */
+  .board-overlay:not(.board-overlay-under) {
+    container-type: inline-size; /* so the heading can size itself to the board */
+  }
+
+  /* Shrinks from 2rem to 1.6rem so the heading plus the panel padding (2 x 0.8rem) and the gap fits the board. */
   .board-overlay:not(.board-overlay-under) .overlay-panel[data-heading]::before {
     white-space: nowrap;
+    font-size: clamp(1.6rem, (100cqw - 3rem) / 6.2, 2rem);
   }
 
   .board-overlay:not(.board-overlay-under) .overlay-panel[data-heading] {
