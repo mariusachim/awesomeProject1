@@ -1861,3 +1861,8 @@ h1,
   margin: 0 0.25rem 0 0;
   vertical-align: -0.05rem;
 }
+
+/* Start panel: the walls line is a setting note, as soft as the legend (#867), so the start line stays the one bright action (#932). */
+.walls-note::after {
+  color: #c8c8c8;
+}
