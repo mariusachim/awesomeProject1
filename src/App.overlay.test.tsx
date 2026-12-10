@@ -520,3 +520,14 @@ test('a zero final score is marked quiet, so CSS can set it in normal weight', (
   const line = screen.getByTestId('board-overlay').querySelector('[data-text="Final score: 0"]')
   expect(line?.classList.contains('overlay-score-zero')).toBe(true)
 })
+
+test('the walls line of the start panel is a quiet note, in both modes (#932)', () => {
+  // given
+  render(<App />)
+  const notes = () => Array.from(screen.getByTestId('board-overlay').querySelectorAll('.walls-note')).map((e) => e.getAttribute('data-text'))
+
+  // when / then
+  expect(notes()).toEqual(['Walls: the edge ends the run · B changes', 'Walls: the edge ends the run'])
+  fireEvent.keyDown(window, { key: 'b' })
+  expect(notes()).toEqual(['Walls off: the snake passes through the edge · B changes', 'Walls off: the snake passes through the edge'])
+})
