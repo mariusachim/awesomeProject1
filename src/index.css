@@ -1092,6 +1092,7 @@ h1,
   /* Shares follow the widest label of each button (Restart, Walls: solid, Unmute, Start speed). */
   .controls .pause {
     flex-grow: 0.85;
+    min-width: 6.5rem; /* holds "Resume P" (83px) with room on both sides (#924); the same for every label, so nothing moves */
   }
 
   .controls .walls {
