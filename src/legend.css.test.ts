@@ -77,3 +77,11 @@ test('the desktop paused legend is a 2x2 grid, the start legend is not (#920)', 
   expect(paused).toContain('grid-template-columns: auto auto auto auto')
   expect(desktop).toContain('grid-template-columns: auto auto;')
 })
+
+test('below 380 px the stats labels are 12 px and the values need less room, so Last game is not cut (#922)', () => {
+  // given
+  const rule = css.match(/@media \(max-width: 380px\) \{[^@]*?\.stat-label \{[^}]*\}[^@]*?\.stat-value \{[^}]*\}/)?.[0]
+  // when / then
+  expect(rule).toMatch(/font-size: 0\.75rem/)
+  expect(rule).toMatch(/min-width: 2ch/)
+})
