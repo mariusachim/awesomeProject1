@@ -67,3 +67,13 @@ test('the zero-score tip words draw their data-text beside the swatch (#887)', (
   expect(rule).toContain('content: attr(data-text)')
   expect(rule).toContain('font-size: 1.2rem')
 })
+
+test('the desktop paused legend is a 2x2 grid, the start legend is not (#920)', () => {
+  // given
+  const desktop = css.match(/@media \(min-width: 601px\) \{\s*\.legend \{[\s\S]*?\n\}\n/)?.[0]
+  // when
+  const paused = desktop?.match(/\.legend-paused \{[^}]*\}/)?.[0]
+  // then
+  expect(paused).toContain('grid-template-columns: auto auto auto auto')
+  expect(desktop).toContain('grid-template-columns: auto auto;')
+})

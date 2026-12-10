@@ -1340,6 +1340,12 @@ h1,
   .legend li {
     display: contents;
   }
+
+  /* Paused: 2x2 (swatch, label, swatch, label) so the panel covers less of the board (#920). The start legend stays as is. */
+  .legend-paused {
+    grid-template-columns: auto auto auto auto;
+    column-gap: 1rem;
+  }
 }
 
 /* Phone: a 2x2 grid keeps the swatches lined up and the panel about 48 px shorter. */
