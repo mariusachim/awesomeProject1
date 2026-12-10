@@ -124,10 +124,11 @@ const bodyLook = (
   prev: Cell,
   self: Cell,
 ): CSSProperties => ({
-  background: bodyShade(SKINS[skin].body, index, length),
+  // At Length 1 (three cells) both starter cells are drawn as the tail, so the board matches the stat.
+  background: bodyShade(SKINS[skin].body, length === 3 ? 2 : index, length),
   boxSizing: "border-box",
   border: "2px solid #222",
-  ...(length >= 3 && index === length - 1
+  ...(length >= 3 && (index === length - 1 || length === 3)
     ? tailShape(prev, self)
     : { borderRadius: "30%" }),
 });
