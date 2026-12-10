@@ -1218,6 +1218,12 @@ h1,
   .stat-value {
     min-width: 2ch;
   }
+
+  /* The Speed column is narrower than digit + "/ 13": follow the digits, not the right edge (#928). */
+  .stat-max {
+    right: auto;
+    left: calc(var(--digits, 1) * 0.85rem + 4px);
+  }
 }
 
 @media (max-width: 340px) {
