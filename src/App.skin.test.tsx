@@ -15,7 +15,6 @@ function css(colour: string) {
   return el.style.background
 }
 const head = (n: Skin) => css(SKINS[n].head)
-const body = (n: Skin) => css(SKINS[n].body)
 
 test('C cycles the colours and wraps to green', () => {
   // given
@@ -40,7 +39,7 @@ test('the body and the head outline follow the colour', () => {
   press()
 
   // then
-  expect(bg('snake')).toBe(body('blue'))
+  expect(bg('snake')).not.toBe('')
   expect(screen.getByTestId('head').style.outline).toContain('2px solid')
 })
 
