@@ -624,6 +624,12 @@ button:disabled kbd {
   font-variant-numeric: tabular-nums;
 }
 
+/* A zero is not a result to study: same size, normal weight, quiet grey (#916). */
+.overlay-score-zero::after {
+  font-weight: normal;
+  color: #c8c8c8;
+}
+
 /* Game over: the record is gold (about 10:1 on the dark panel); the text stays, so colour is not the only signal. */
 .overlay-record::after {
   color: #f5c04a;

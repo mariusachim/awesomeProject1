@@ -1173,7 +1173,7 @@ export default function App() {
                 <>
                   <span className="overlay-line overlay-cause" data-text={upFirst(crashReason(game))} />
                   <span
-                    className="overlay-line overlay-score"
+                    className={`overlay-line overlay-score${game.score === 0 ? ' overlay-score-zero' : ''}`}
                     data-text={`Final score: ${drawnScore}`}
                   />
                   {gap && (

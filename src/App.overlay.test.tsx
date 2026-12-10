@@ -508,3 +508,15 @@ test('the board border is amber while paused only', () => {
   key('p')
   expect(board.classList.contains('board-paused')).toBe(false)
 })
+
+test('a zero final score is marked quiet, so CSS can set it in normal weight', () => {
+  // given
+  render(<App />)
+
+  // when
+  crash()
+
+  // then
+  const line = screen.getByTestId('board-overlay').querySelector('[data-text="Final score: 0"]')
+  expect(line?.classList.contains('overlay-score-zero')).toBe(true)
+})
