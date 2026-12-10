@@ -1208,6 +1208,17 @@ h1,
   }
 }
 
+/* 360 px: the five columns need about 367 px at 14px labels, the row is 336 px (#922). */
+@media (max-width: 380px) {
+  .stat-label {
+    font-size: 0.75rem;
+  }
+
+  .stat-value {
+    min-width: 2ch;
+  }
+}
+
 @media (max-width: 340px) {
   .stat-label {
     font-size: 0.75rem;
