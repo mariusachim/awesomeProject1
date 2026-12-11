@@ -230,6 +230,12 @@ export const crashTip = (s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks' |
 export const hitWall = (s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks'>): Dir | undefined =>
   crashReason(s) === 'you hit the wall' ? s.dir : undefined
 
+// The body cell the head bit, for the board to mark; undefined for a wall or rock crash.
+export const hitBody = (s: Pick<GameState, 'snake' | 'dir' | 'wrap' | 'rocks'>): Cell | undefined =>
+  crashReason(s) === 'you bit yourself'
+    ? wrapCell({ x: s.snake[0].x + DELTA[s.dir].x, y: s.snake[0].y + DELTA[s.dir].y })
+    : undefined
+
 // R starts a new game in the same wall mode; it does nothing before the first key.
 export const restart = (state: GameState, rand: Rand): GameState =>
   state.status === 'ready' ? state : { ...newGame(rand, state.wrap), hold: true }

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { tabTitle, tailShape, type Dir, type GameState, aheadCell, countdownCell, nearWall, foodKind, GOLDEN_CHANCE, isMilestone,trailAfter, formatTime,SHRINK_MOVES, SIZE, placeShrink, placeRock, mealPoints, cellShade, keyToDir, newGame, crashReason, crashTip, hitWall, overlayEdge, dropTip, panelCoversFood, panelCoversRow, snakeAbovePanel, panelShift, pauseIfRunning, placeBonus, placeFood, speedLevel, step, tickMs, boostMs, togglePause, turn } from './game.ts'
+import { tabTitle, tailShape, type Dir, type GameState, aheadCell, countdownCell, nearWall, foodKind, GOLDEN_CHANCE, isMilestone,trailAfter, formatTime,SHRINK_MOVES, SIZE, placeShrink, placeRock, mealPoints, cellShade, keyToDir, newGame, crashReason, crashTip, hitWall, hitBody, overlayEdge, dropTip, panelCoversFood, panelCoversRow, snakeAbovePanel, panelShift, pauseIfRunning, placeBonus, placeFood, speedLevel, step, tickMs, boostMs, togglePause, turn } from './game.ts'
 
 const state = (over: Partial<GameState>): GameState => ({
   snake: [{ x: 5, y: 5 }, { x: 4, y: 5 }, { x: 3, y: 5 }],
@@ -1280,4 +1280,20 @@ test('game over on the middle row drops the tip, so the panel clears the head', 
   expect(edgeOf).toBe('bottom')
   expect(dropTip({ ...s, snake: [{ y: 6 }] })).toBe(false)
   expect(dropTip({ ...s, status: 'paused' })).toBe(false)
+})
+
+test('hitBody: the body cell the head entered, also in wrap mode', () => {
+  // given
+  const snake = [{ x: 5, y: 5 }, { x: 5, y: 4 }, { x: 6, y: 4 }, { x: 6, y: 5 }, { x: 6, y: 6 }]
+  const wrapSnake = [{ x: 14, y: 5 }, { x: 14, y: 4 }, { x: 0, y: 4 }, { x: 0, y: 5 }, { x: 0, y: 6 }]
+
+  // when / then
+  expect(hitBody(crashOf({ snake, dir: 'down', queue: ['right'] }))).toEqual({ x: 6, y: 5 })
+  expect(hitBody(crashOf({ snake: wrapSnake, dir: 'down', queue: ['right'], wrap: true }))).toEqual({ x: 0, y: 5 })
+})
+
+test('hitBody: nothing for a wall or a rock', () => {
+  // when / then
+  expect(hitBody(crashOf({ snake: [{ x: 14, y: 5 }, { x: 13, y: 5 }, { x: 12, y: 5 }] }))).toBeUndefined()
+  expect(hitBody(crashOf({ rocks: [{ x: 6, y: 5 }] }))).toBeUndefined()
 })
