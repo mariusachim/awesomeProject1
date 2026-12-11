@@ -1297,3 +1297,8 @@ test('hitBody: nothing for a wall or a rock', () => {
   expect(hitBody(crashOf({ snake: [{ x: 14, y: 5 }, { x: 13, y: 5 }, { x: 12, y: 5 }] }))).toBeUndefined()
   expect(hitBody(crashOf({ rocks: [{ x: 6, y: 5 }] }))).toBeUndefined()
 })
+
+test('paused with the head on the middle row puts the panel at the top, so the title stays off the head', () => {
+  // given / when / then
+  expect(edge({ status: 'paused', snake: [{ x: 7, y: 7 }], food: { x: 3, y: 7 } })).toBe('top')
+})
