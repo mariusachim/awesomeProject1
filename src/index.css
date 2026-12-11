@@ -1481,6 +1481,19 @@ h1,
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .chevron-out {
+    animation: chevron-out 150ms ease-out forwards;
+  }
+
+  @keyframes chevron-out {
+    to {
+      opacity: 0;
+      translate: 25% 0;
+    }
+  }
+}
+
 .hint-idea .skin-swatch {
   margin-left: 0.4em;
   align-self: center;
