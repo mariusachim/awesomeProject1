@@ -799,6 +799,7 @@ button:disabled kbd {
 
   .eat-ring-bonus {
     border-color: #fc3; /* BONUS_LOOK in App.tsx */
+    animation: eat-ring-bonus 450ms ease-out forwards;
   }
 
   .eat-ring-shrink {
@@ -808,6 +809,13 @@ button:disabled kbd {
   @keyframes eat-ring {
     to {
       transform: scale(2);
+      opacity: 0;
+    }
+  }
+
+  @keyframes eat-ring-bonus {
+    to {
+      transform: scale(3);
       opacity: 0;
     }
   }
