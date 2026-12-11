@@ -1352,3 +1352,44 @@ test('at game over the walls and mute row follows the colour row with no empty r
   expect(rows[1]).toContain('changes the snake colour')
   expect(rows[2]).toContain('B walls')
 })
+
+test('the bitten body cell is marked at game over and not after a wall crash or a restart', () => {
+  // given: as in "restart keeps the chosen mode", the snake eats two foods, then bites itself
+  const rand = vi.spyOn(Math, 'random')
+  renderReady(<App />)
+  rand.mockReturnValueOnce(49.5 / 105)
+  fireEvent.click(modeButton('on'))
+  startKey()
+  rand.mockReturnValueOnce(110.5 / 221)
+  tick(2)
+  const marked = () => screen.queryAllByTestId('snake').filter((c) => c.classList.contains('body-hit'))
+  expect(marked()).toHaveLength(0)
+
+  // when
+  for (const key of ['ArrowUp', 'ArrowLeft', 'ArrowDown']) {
+    fireEvent.keyDown(window, { key })
+    tick()
+  }
+
+  // then
+  expect(screen.getByText('Game over')).toBeTruthy()
+  expect(marked()).toHaveLength(1)
+
+  // when
+  fireEvent.keyDown(window, { key: 'Enter' })
+
+  // then
+  expect(marked()).toHaveLength(0)
+})
+
+test('a wall crash marks no body cell', () => {
+  // given
+  render(<App />)
+
+  // when
+  tick(40)
+
+  // then
+  expect(screen.getByText('Game over')).toBeTruthy()
+  expect(screen.queryAllByTestId('snake').some((c) => c.classList.contains('body-hit'))).toBe(false)
+})

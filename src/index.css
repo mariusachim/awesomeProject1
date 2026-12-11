@@ -1854,6 +1854,21 @@ h1,
   }
 }
 
+/* Game over by a bite: the bitten body cell gets a red outline inside the cell (#937); the flash plays once. */
+.body-hit {
+  outline: 2px solid #ff6b6b;
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .body-hit {
+    animation: body-hit-flash 600ms ease-out;
+  }
+  @keyframes body-hit-flash {
+    from { filter: brightness(1.6); }
+  }
+}
+
 /* Game over with 0 points: the tip names the apple with a small red swatch (#885). Static. */
 .tip-swatch {
   width: 0.8rem;

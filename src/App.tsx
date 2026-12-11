@@ -42,6 +42,7 @@ import {
   overlayEdge,
   countdownCell,
   crashReason,
+  hitBody,
   crashTip,
   dropTip,
   hitWall,
@@ -325,6 +326,7 @@ export default function App() {
   const [ended, setEnded] = useState<number | null>(null);
   const highScore = Math.max(best, game.score > cleared ? game.score : 0);
   const over = game.status === "over";
+  const bitten = over ? hitBody(game) : undefined;
   const paused = game.status === "paused";
   const spot = game.count > 0 ? countdownCell(game) : null;
   // A finished run moves into Last game when the next run starts, so game over does not show the score twice.
@@ -1030,7 +1032,9 @@ export default function App() {
                 "snake",
                 bodyLook(skin, i, game.snake.length, game.snake[i - 1], c),
                 over
-                  ? "snake-dead"
+                  ? bitten && bitten.x === c.x && bitten.y === c.y
+                    ? "snake-dead body-hit"
+                    : "snake-dead"
                   : game.status === "paused" && snakeAbovePanel(game, c.y, false)
                     ? "snake-over-panel"
                     : undefined,
