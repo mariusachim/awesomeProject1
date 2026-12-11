@@ -85,3 +85,14 @@ test('below 380 px the stats labels are 12 px and the values need less room, so 
   expect(rule).toMatch(/font-size: 0\.75rem/)
   expect(rule).toMatch(/min-width: 2ch/)
 })
+
+test('the golden apple ring grows to 3x over 450 ms, the red ring stays 2x over 300 ms (#941)', () => {
+  // given
+  const bonus = css.match(/\.eat-ring-bonus \{[^}]*\}/)?.[0]
+  const keyframes = css.match(/@keyframes eat-ring-bonus \{[^}]*\{[^}]*\}\s*\}/)?.[0]
+  // when / then
+  expect(bonus).toContain('animation: eat-ring-bonus 450ms ease-out forwards')
+  expect(keyframes).toContain('scale(3)')
+  expect(css).toContain('animation: eat-ring 300ms ease-out forwards')
+  expect(css).toContain('transform: scale(2)')
+})
