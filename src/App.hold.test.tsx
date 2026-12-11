@@ -32,6 +32,8 @@ test.each(['r', 'Enter'])('restart with %s holds the snake with the arrow ahead,
   act(() => vi.advanceTimersByTime(500))
   expect(head()).toBe('7,7')
   act(() => vi.advanceTimersByTime(100 + 600))
+  expect(screen.getByTestId('chevron').className).toContain('chevron-out')
+  act(() => vi.advanceTimersByTime(150))
   expect(screen.queryByTestId('chevron')).toBeNull()
   expect(head()).not.toBe('7,7')
 })

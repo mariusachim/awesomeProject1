@@ -576,11 +576,22 @@ export default function App() {
     return () => clearTimeout(id);
   }, [speeding, sped]);
 
+  const [chevronOut, setChevronOut] = useState(false);
   useEffect(() => {
     if (!game.hold) return;
-    const id = setTimeout(() => setGame((g) => ({ ...g, hold: false })), HOLD_MS);
+    const id = setTimeout(() => {
+      setGame((g) => ({ ...g, hold: false }));
+      setChevronOut(true);
+    }, HOLD_MS);
     return () => clearTimeout(id);
   }, [game.hold]);
+
+  // The chevron stays 150 ms after the hold times out, to fade out; a turn key or a pause drops it at once.
+  useEffect(() => {
+    if (!chevronOut) return;
+    const id = setTimeout(() => setChevronOut(false), 150);
+    return () => clearTimeout(id);
+  }, [chevronOut]);
 
   useEffect(() => {
     if (game.count === 0) return;
@@ -1041,12 +1052,12 @@ export default function App() {
               ),
         )}
         {game.rocks.map((r) => cell(r.x, r.y, "rock", ROCK_LOOK))}
-        {(paused || game.hold) &&
+        {(paused || game.hold || chevronOut) &&
           (() => {
             const a = aheadCell(game);
             return (
               a &&
-              cell(a.cell.x, a.cell.y, "chevron", { color: SKINS[skin].head, rotate: `${CHEVRON_TURN[a.dir]}deg` }, "chevron")
+              cell(a.cell.x, a.cell.y, "chevron", { color: SKINS[skin].head, rotate: `${CHEVRON_TURN[a.dir]}deg` }, chevronOut && !paused ? "chevron chevron-out" : "chevron")
             );
           })()}
         {ready &&
